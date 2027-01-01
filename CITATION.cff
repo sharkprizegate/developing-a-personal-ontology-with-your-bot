@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Developing a Personal Ontology with Your Bot"
+message: "If you use this method or classifier, please cite it."
+type: software
+authors:
+  - name: "The authors of Developing a Personal Ontology with Your Bot"
+version: 0.1.0
+date-released: 2027-01-01
+license: MIT
+abstract: >-
+  A method and deterministic classifier for turning one person's recurring
+  conversational signals into a tested semantic layer of intent classes for
+  assistant bots, with fixtures, red-team cases, rule-creation lifecycle and
+  example cost figures from one deployment.
+keywords:
+  - personal ontology
+  - intent classification
+  - human-assistant interaction
+  - semantic layer
+  - rule engineering

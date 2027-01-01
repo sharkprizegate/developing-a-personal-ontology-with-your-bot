@@ -1,0 +1,14 @@
+{
+  "_comment": "Example deployment config. Bot aliases are the names the owner uses to address bots; install_hosts are host names whose setup counts as an install gate. No real names belong here in a published copy.",
+  "owner_label": "the owner",
+  "bot_aliases": [
+    "chief of staff",
+    "coordinator bot",
+    "Bot A"
+  ],
+  "install_hosts": [
+    "home server"
+  ],
+  "miss_log": "the miss log",
+  "gate_rule": "the single gate path"
+}

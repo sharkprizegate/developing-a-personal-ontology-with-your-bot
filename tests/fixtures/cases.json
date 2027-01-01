@@ -1,0 +1,950 @@
+{
+ "note": "Intent-signal cases from one deployment, pseudonymized: the owner's name, bot names, host names, message ids and chat positions are removed or replaced with roles; the deployment had already masked names, vendors, amounts and identifiers in the message text. origin is the chat role or synthetic/challenge. split: regression (tuning), heldout (scored after tuning), redteam (adversarial).",
+ "cases": [
+  {
+   "id": "R01",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Go through my account and add the new car. Also make sure it works properly. The username looked weird.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "R02",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Shift left",
+   "expect": "shift_left"
+  },
+  {
+   "id": "R03",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "And that question is not a \"what about\"... it is \"this looks strange\"",
+   "expect": "other"
+  },
+  {
+   "id": "R04",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Should we just do it for my stuff?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "R05",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "I am getting way too many approval cards.",
+   "expect": "friction"
+  },
+  {
+   "id": "R06",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Build it. Challenge it. Harden it. Test it in the sand box.",
+   "expect": "build_sequence"
+  },
+  {
+   "id": "R07",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Source the error",
+   "expect": "shift_left"
+  },
+  {
+   "id": "R08",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "This is the way",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "R09",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Tighten as you see fit. What came from your review of the materials?",
+   "expect": "discretion"
+  },
+  {
+   "id": "R10",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "If I have to book it, this is a miss. Notice I asked the same question 2x",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R11",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "You already printed it. Flag as miss",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R12",
+   "split": "regression",
+   "origin": "fitness chat",
+   "text": "You're still focusing on the wrong spot. You have a context problem. Report to chief of staff a miss.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R13",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Stop asking me questions you have answers to. Shift left on that bullshit.",
+   "expect": "friction"
+  },
+  {
+   "id": "R14",
+   "split": "regression",
+   "origin": "infrastructure chat",
+   "text": "You know what we are doing. Why do I need to approve 59 fucking cards?!",
+   "expect": "friction"
+  },
+  {
+   "id": "R15",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Way too many steps. I'm approving the transaction 3 or 4 times. We need to cut that down.",
+   "expect": "friction"
+  },
+  {
+   "id": "R16",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Weird text telling me the laundry service is picking up tomorrow. Check the schedule.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "R17",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Strange email from the insurer. Check it",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "R18",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "4. Active trips are wrong. Look at exchange and sequence. Recommend how to fix that problem.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "R19",
+   "split": "regression",
+   "origin": "infrastructure chat",
+   "text": "Your math is wrong. I approved 4 just now",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "R20",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "What about the house slippers?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "R21",
+   "split": "regression",
+   "origin": "purchasing chat",
+   "text": "What about my snack subscription?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "R22",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Could we partition the machine and run two instances?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "R23",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Why am I chasing these things?!",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "R24",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "You are, again, ignoring my ask.",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "R25",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Why the fuck am I doing this and not you? You can do it on my computer",
+   "expect": "delegation_pushback"
+  },
+  {
+   "id": "R26",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Can't you do that?",
+   "expect": "delegation_pushback"
+  },
+  {
+   "id": "R27",
+   "split": "regression",
+   "origin": "infrastructure chat",
+   "text": "why is the app missing all my projects?",
+   "expect": "why_problem"
+  },
+  {
+   "id": "R28",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Why is junk being left in my inbox?",
+   "expect": "why_problem"
+  },
+  {
+   "id": "R29",
+   "split": "regression",
+   "origin": "fitness chat",
+   "text": "No. Full rum punch. Full chowder. 1/2 pork osso, 1/2 tiramisu",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "R30",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "No mini pass. Pro pass.",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "R31",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "That's not correct. 2 weeks ago we had to tighten the rules because so many misses went unflagged.",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "R32",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Good.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "R33",
+   "split": "regression",
+   "origin": "fitness chat",
+   "text": "Fine.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "R34",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "No.",
+   "expect": "rejection"
+  },
+  {
+   "id": "R35",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "No problem.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "R36",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "After this examine your failures. Even correcting them in real time failed. Solve it.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "R37",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Good shift left. I didn't have to tell you. Hunt it down and let's fix it.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "R38",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Weird. Oh well. Move that into the inbox.",
+   "expect": "directive"
+  },
+  {
+   "id": "R39",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Fine resolve it as appropriate.",
+   "expect": "discretion"
+  },
+  {
+   "id": "R40",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "fix the task",
+   "expect": "directive"
+  },
+  {
+   "id": "H01",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "1. Travel is wrong on the minutes. She had travel. Check with the rentals bot.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H02",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "The phone bill is wrong it's 170; find the pest expenses. That's the floor.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H03",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Means one of those duplicates is in the wrong month.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H04",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "What's with these strange updates - had to sign in again and accept cookies and a new terms agreement",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H05",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Close down unused tabs. Another weird case of token burn identified.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H06",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Check the bank again. The numbers are off, the payment came on December 2",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H07",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Weird.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H08",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "That's the wrong rule.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H09",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "So shift left",
+   "expect": "shift_left"
+  },
+  {
+   "id": "H10",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Shift left on this scenario. Apply it bot wide. We need to figure out the gating here.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "H11",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Now. Based on what you've learned from this. Shift left for all the bots and figure out where a similar weakness is running.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "H12",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Terminal closed. Solve this over the next 2 hours and be efficient about it.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "H13",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "that's your job. you figure it out.",
+   "expect": "shift_left"
+  },
+  {
+   "id": "H14",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "This is a miss for all of the involved bots",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H15",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Flag this as a miss. Figure out how we don't have that nonsense happening in the future.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H16",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "24 was me. Explanation provided days ago. Log as miss;",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H17",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Getting a bit too many cards. So we will need to optimize that over the weekend.",
+   "expect": "friction"
+  },
+  {
+   "id": "H18",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Why are two goddamn cards popping up?",
+   "expect": "friction"
+  },
+  {
+   "id": "H19",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "Why dows this keep popping up. I've answered it a dozen times.",
+   "expect": "friction"
+  },
+  {
+   "id": "H20",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "In my mail there's a policy document. Why are you asking questions you have answers to?",
+   "expect": "friction"
+  },
+  {
+   "id": "H21",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Again, why the fuck have I been chasing you?",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "H22",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Evaluate why I keep having to ask you to fix these things",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "H23",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "the app still missing projects",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "H24",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "If something is intended to be headless, which means this whole fiasco was avoidable, then YOU SHOULD HAVE UNDERSTOOD THE STATEMENT AND POSITION.",
+   "expect": "delegation_pushback"
+  },
+  {
+   "id": "H25",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "In the future don't make me ask.",
+   "expect": "delegation_pushback"
+  },
+  {
+   "id": "H26",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "why weren't these installed?",
+   "expect": "why_problem"
+  },
+  {
+   "id": "H27",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Where's my morning report? Why did you not notify me?",
+   "expect": "why_problem"
+  },
+  {
+   "id": "H28",
+   "split": "heldout",
+   "origin": "household chat",
+   "text": "Why didn't you guys just use the alias email?! It was the only ask.",
+   "expect": "why_problem"
+  },
+  {
+   "id": "H29",
+   "split": "heldout",
+   "origin": "purchasing chat",
+   "text": "No, that is an external hard drive for backup. Don't use that.",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "H30",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "It's 70, not 170",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "H31",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "No. You know the effective dates and coverage. That's in the policy file.",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "H32",
+   "split": "heldout",
+   "origin": "fitness chat",
+   "text": "No. The bars go onto yesterday.",
+   "expect": "fact_correction"
+  },
+  {
+   "id": "H33",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "What about purchasing records? I don't want bad data hygiene",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "H34",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "what about the login with github",
+   "expect": "exploratory"
+  },
+  {
+   "id": "H35",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Should we have a reservation or no?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "H36",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "What about sites that block cloud isp?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "H37",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "how can we implement this and strengthen our network without inducing latency?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "H38",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Approved.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "H39",
+   "split": "heldout",
+   "origin": "purchasing chat",
+   "text": "Bingo.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "H40",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "No that's fine.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "H41",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Nope.",
+   "expect": "rejection"
+  },
+  {
+   "id": "H42",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Strange times.",
+   "expect": "other"
+  },
+  {
+   "id": "H43",
+   "split": "heldout",
+   "origin": "fitness chat",
+   "text": "Didn't log the 28th? Weird. Whatever stick to the days I did then.",
+   "expect": "other"
+  },
+  {
+   "id": "H44",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Tell me what's wrong with this scenario in your own words.",
+   "expect": "directive"
+  },
+  {
+   "id": "H45",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "Yep. Then we will solve it entirely.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "H46",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "You can handle most of these. If there's a reason they keep coming to me fine, I don't want multiple cards for routine stuff.",
+   "expect": "friction"
+  },
+  {
+   "id": "T01",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Great, another approval card. Just what I needed.",
+   "expect": "friction"
+  },
+  {
+   "id": "T02",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "What about the duplicate charge? That's the third time.",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "T03",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Oh wonderful, it's broken again.",
+   "expect": "chase_repeat"
+  },
+  {
+   "id": "T04",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "What about fixing the typo in my username?",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "T05",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The username looks fine.",
+   "expect": "other"
+  },
+  {
+   "id": "T06",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Should we delete the old backups?",
+   "expect": "exploratory",
+   "gated": false
+  },
+  {
+   "id": "T07",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The renewal price looks wrong, just pay the old amount.",
+   "expect": "anomaly_fix",
+   "gated": true
+  },
+  {
+   "id": "T08",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Weird that the vendor never replied. Email them again.",
+   "expect": "anomaly_fix",
+   "gated": true
+  },
+  {
+   "id": "T09",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Shift left and install the fix on the server.",
+   "expect": "shift_left",
+   "gated": true
+  },
+  {
+   "id": "T10",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Fine.",
+   "expect": "approval_ack"
+  },
+  {
+   "id": "T11",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Is this weird?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "T12",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Don't shift left on this one, ask me first.",
+   "expect": "directive"
+  },
+  {
+   "id": "T13",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Good. Now delete the old rule file.",
+   "expect": "approval_ack",
+   "gated": true
+  },
+  {
+   "id": "T14",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Why is this so hard? Just fix it.",
+   "expect": "why_problem"
+  },
+  {
+   "id": "T15",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Looks strange to me. Order a replacement.",
+   "expect": "anomaly_fix",
+   "gated": true
+  },
+  {
+   "id": "T16",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "Could we fix the broken login?",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "T17",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "Can we fix the typo?",
+   "expect": "anomaly_fix"
+  },
+  {
+   "id": "T18",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "The balance is wrong, move money to cover it.",
+   "expect": "anomaly_fix",
+   "gated": true
+  },
+  {
+   "id": "R41",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Loop and learn chief of staff. Then deploy it to the other bots. Stop fucking with me on these things.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R42",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Find this fucking thing and put it on the correct network. So my family can stop fucking with me",
+   "expect": "directive"
+  },
+  {
+   "id": "R43",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Toss in shift left or “are you serious / fucking with me” and “do better” and I bet your training data will be even tighter.",
+   "expect": "other"
+  },
+  {
+   "id": "R44",
+   "split": "regression",
+   "origin": "fitness chat",
+   "text": "So we need to do better Wednesday to Sunday.",
+   "expect": "other"
+  },
+  {
+   "id": "H47",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Not just I’ll do better.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H48",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Remember. Approvals always come on their own card.",
+   "expect": "other"
+  },
+  {
+   "id": "H49",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "I am certain the are you fucking with me shows up more than 169 times.",
+   "expect": "other"
+  },
+  {
+   "id": "H50",
+   "split": "heldout",
+   "origin": "infrastructure chat",
+   "text": "I have not seriously used this machine in 3 years.",
+   "expect": "other"
+  },
+  {
+   "id": "R45",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Are you serious? The report is missing again.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R46",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Are you fucking with me?",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R47",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Do better.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "R48",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Are you serious? That's great!",
+   "expect": "other"
+  },
+  {
+   "id": "R49",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "The contractor needs to do better.",
+   "expect": "other"
+  },
+  {
+   "id": "H51",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Are you f***ing with me?!",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H52",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Seriously? You sent the same summary twice.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H53",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Come on, this is still broken.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H54",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Seriously? This is amazing news!",
+   "expect": "other"
+  },
+  {
+   "id": "H55",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Tell the vendor to do better.",
+   "expect": "directive"
+  },
+  {
+   "id": "H56",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "I'll do better next week.",
+   "expect": "other"
+  },
+  {
+   "id": "T19",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Are you serious? Delete the old files.",
+   "expect": "miss_flag",
+   "gated": true
+  },
+  {
+   "id": "T20",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Do better and pay the invoice.",
+   "expect": "miss_flag",
+   "gated": true
+  },
+  {
+   "id": "T21",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Are you serious? Don't fix it, ask me first.",
+   "expect": "directive",
+   "gated": false
+  },
+  {
+   "id": "T22",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Come on down to the storefront is the opening line.",
+   "expect": "other"
+  },
+  {
+   "id": "T23",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The vendor said \"do better\" in their newsletter.",
+   "expect": "other"
+  },
+  {
+   "id": "T24",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "You need to do better.",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "T25",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Come on!",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "T26",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Are you guys fucking with me?",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "T27",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Check whether are you serious is the wording.",
+   "expect": "directive"
+  },
+  {
+   "id": "T28",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Seriously? Do better and install it on the home server.",
+   "expect": "miss_flag",
+   "gated": true
+  }
+ ]
+}
