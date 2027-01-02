@@ -47,18 +47,20 @@ The corpus itself is private and is not included in this repository.
 
 | Split | Purpose | Initial | Current |
 |---|---|---:|---:|
-| Regression | Tuning set; must pass completely | 40 | 49 |
-| Held-out | Scored after tuning; review floor 80% | 46 | 56 |
-| Red-team | Adversarial and challenge-derived cases; must pass completely | 18 | 28 |
-| **Total** | | **104** | **133** |
+| Regression | Tuning set; must pass completely | 40 | 65 |
+| Held-out | Scored after tuning; review floor 80% | 46 | 66 |
+| Red-team | Adversarial and challenge-derived cases; must pass completely | 18 | 57 |
+| **Total** | | **104** | **188** |
 
-Of the 133 current cases, 97 are real owner messages and 36 are synthetic or challenge-derived. The held-out set was drawn before the final tuning pass and scored afterwards. Because the same team built and labeled the sets, the held-out score is a check against overfitting to the tuning cases, not an independent evaluation.
+Of the 133 cases in version 0.1.0, 97 are real owner messages and 36 are synthetic or challenge-derived. Version 0.2.0 adds 55 cases: 11 excerpts of real owner messages (some from the same compound messages) and 44 synthetic or challenge-derived cases, for 108 real and 80 synthetic or challenge-derived cases in total. The 10 new held-out cases were written before the new patterns were implemented; none was moved to regression. Each of the governance and effort signals has only one or two real owner messages, so their coverage needs review against new owner messages. The held-out set was drawn before the final tuning pass and scored afterwards. Because the same team built and labeled the sets, the held-out score is a check against overfitting to the tuning cases, not an independent evaluation.
 
 ## 6. Red-teaming and challenge
 
 - **Outside challenge:** two outside models reviewed the draft rule and classifier in parallel, on pseudonymized input, over two rounds. Findings were arbitrated one by one. Accepted findings included checking negated signals before every class, stating that a free reversible fix never includes a gated action, applying gates when work is routed to another bot, treating a question that asks for a fix as a fix, and limiting an acknowledgement to proceeding inside the gates. One proposal, splitting compound sentences into clauses, was rejected.
 - **Red-team fixtures:** sarcasm ("Great, another approval card."), negated signals, gated actions attached to fix signals, questions about gated actions, and frustration phrases used positively or about third parties.
 - **Enforcement test:** in an isolated sandbox copy, a valid change passed the commit check, and the check rejected a removed bot pointer, a commented-out shared rule section, an altered pointer, and deletion of the checker.
+
+For version 0.2.0, the same two outside models reviewed the masked diff in one parallel round at medium effort. They raised 12 findings and had no disputed findings. Five were accepted and fixed; seven were rejected with reasons. There was no escalation.
 
 ## 7. Metrics
 
@@ -73,6 +75,7 @@ Of the 133 current cases, 97 are real owner messages and 36 are synthetic or cha
 |---|---|---|---|---|
 | 12 classes | 40/40 | 18/18 | 44/46 (95.7%) | 30/30 (source record) |
 | + frustration in miss flag | 49/49 | 28/28 | 54/56 (96.4%) | 38/38 |
+| + governance and effort signals (0.2.0) | 65/65 | 57/57 | 64/66 (97.0%) | 44/44 |
 
 Known held-out misses: H43, a dismissed "Weird. Whatever" read as a directive; H45, future-tense "we will solve it entirely" not read as an acknowledgement.
 

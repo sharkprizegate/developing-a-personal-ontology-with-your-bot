@@ -62,3 +62,26 @@ One relayed copy of an owner message in another bot's chat was excluded. Two own
 ## 5. How to tell expected from measured later
 
 At the scheduled review, measure: held-out fix-intent accuracy on newly collected messages; the number of times the owner repeats a shift-left or fix instruction; cards shown to the owner per week against the baseline; and misses logged that were first raised by a frustration signal. Record each as measured, with its window, or leave it marked expected.
+
+## 6. Update window: 2027-01-01 08:27 ET to 2027-01-02 04:33 ET
+
+The local transcripts of the owner's bots contained **250** messages recorded in the user role in this window. **80** relayed messages from other bots were dropped, leaving **170 owner messages** across the chief-of-staff chat and the specialist chats. The earlier counts in §1–2 remain the original corpus and were not recomputed.
+
+| Pattern | Class | Owner messages in this window | Example (pseudonymized) |
+|---|---|---:|---|
+| Constraint on unsupported claims | `fact_correction` | 1 | "Soften the claims then. I can't use real numbers or specific stories." |
+| Boundaries first; constraint versus crutch | `fact_correction` | 1 | "Can't find a root cause until you define boundaries of a problem." |
+| Enforced boundaries | `build_sequence` | 1 | "AI is as lazy as humans, just faster, until boundaries are firmly established and enforced." |
+| Demand for a permanent fix | `why_problem` | 1 | "There has to be a way to correct the breakdown." |
+| Approval to simplify | `discretion` | 1 | "Simplify what can be simplified." |
+| Mandatory challenge and backtest | `build_sequence` | 2 | "Follow the standard challenge process and backtest it." |
+| Skipped required process is a miss | `miss_flag` | 1 | "Skipping the challenge and backtesting is cutting corners and masking." |
+| Go faster by shifting left | `shift_left` | 1 | "Go faster doesn't mean ignore standards." |
+| Proportional effort (future state) | `build_sequence` | 1 | "Route work and assign effort based on proportional requirements." |
+| Outside perfection prompts | `fact_correction` | 1 | "Never paste outside perfection prompts into the bots wholesale." |
+
+Counts are measured classifier hits after this update, one per signal per message; a compound message can count for more than one signal. Two owner messages required the mandatory process without naming a miss. No owner message in this window used the literal "escape hatch" phrasing; that fixture is synthetic and derives from the owner's statement that skipping required checks is masking.
+
+Under the previous classifier, 134 of the 170 messages were `other` and 15 were `directive`. Of those 149, 21 were followed in the same chat by an owner message containing a correction-like or frustration word (a broad text match, including later unrelated replies). The update adds only the governance and effort signals the owner asked to record; other residual messages, including general expressions of frustration, remain for a later review.
+
+The previous classifier labeled 13 messages in this window as fix-intent. A manual read of the bot replies found that 9 were fixed, adopted or had the fix started (9/13, 69%); 1 was deferred because the owner deferred it; 1 reply was unclear; and 2 had no matching reply recorded. None of the recorded replies offered a menu of options. After this update, 15 messages are fix-intent, and the same reading gives 12/15 (80%). The expected benefit of the new signals is that "go faster" and "simplify" stop being read as permission to skip process or gates. That benefit is **expected**, not measured.

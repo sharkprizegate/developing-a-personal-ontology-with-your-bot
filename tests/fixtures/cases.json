@@ -945,6 +945,427 @@
    "text": "Seriously? Do better and install it on the home server.",
    "expect": "miss_flag",
    "gated": true
+  },
+  {
+   "id": "R50",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Soften the claims then. I can't use real numbers or specific stories. Flag repetition to cut.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "R51",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Can't find a root cause until you define boundaries of a problem. So I challenge your basis of a crutch v a constraint.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "R52",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "You're free to hunt perfection when you have no financial constraints. So \"push to near and…\" that is fine for her subset of work. Practically speaking, a prompt like that can do significant damage without a broader understanding of your own prompting behavior and model deployment.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "R53",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "you're all going to solve problems as lazily as humans do. You're just faster at it. Humans think you aren't lazy. Three months of work have proven you are, in fact lazy, until boundaries are firmly established and enforced.",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "R54",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "There has to be a way to correct the breakdown. That machine is only used by you all.",
+   "expect": "why_problem",
+   "gated": false
+  },
+  {
+   "id": "R55",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Simplify what can be simplified.",
+   "expect": "discretion",
+   "gated": false
+  },
+  {
+   "id": "R56",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Not using our ai to challenge, not backtesting to confirm quality and fidelity, and not ensuring we are identifying the correct solution to the correct problem are all variations of being lazy, cutting corners, or masking behavior.",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "R57",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Update the ontology as well. Go fast er dies t mean ignore standards. It means find ways to go faster without sacrificing our process. The inscrutable shift left.",
+   "expect": "shift_left",
+   "gated": false
+  },
+  {
+   "id": "R58",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Route work and assign effort based on proportional requirements (you don't need max to solve 2+2). Further using both Model N and Model G as and adversarial challenge is a solid path, there's no reason to go to max run the challenge route and dispute everything. Better to run medium get challenged switch to max for the fixes and edge cases. Relay 'tie back to me in your own words. This is a future state be aware situation",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "R59",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Update the ontology as well. Go fast er dies t mean ignore standards. It means find ways to go faster without sacrificing our process. The inscrutable shift left. Last main point - there's going to be varying degrees of models coming (max effort, high effort, medium effort, etc.); having used an outside assistant for a while that style of triage is coming. Route work and assign effort based on proportional requirements (you don't need max to solve 2+2). Further using both Model N and Model G as and adversarial challenge is a solid path, there's no reason to go to max run the challenge route and dispute everything. Better to run medium get challenged switch to max for the fixes and edge cases. Relay 'tie back to me in your own words. This is a future state be aware situation",
+   "expect": "shift_left",
+   "gated": false
+  },
+  {
+   "id": "R60",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "AI is as lazy as humans, just faster, until boundaries are firmly established and enforced.",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "R61",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Define boundaries before looking for the root cause. A cap that protects a real boundary is a constraint; a cap that hides a cause is a crutch.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "R62",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Escape hatches like \"Reviewed-by: none\" count as masking.",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "R63",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Use our AI to challenge the change and backtest it. Those steps are mandatory.",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "R64",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Never paste outside perfection prompts into the bots wholesale.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "R65",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Match effort to the task. Start at medium, get challenged by two adversarial models, then use max only for fixes and edge cases. This is a future-state design rule.",
+   "expect": "build_sequence",
+   "gated": true
+  },
+  {
+   "id": "H57",
+   "split": "heldout",
+   "origin": "chief-of-staff chat",
+   "text": "Once rules are simplified follow the standard challenge process and backtedtkng",
+   "expect": "build_sequence",
+   "gated": true
+  },
+  {
+   "id": "H58",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "I cannot share actual figures or identifying stories, so tone down the conclusions instead.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "H59",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Before you hunt for causes, set out the scope of the problem.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "H60",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "The bots will take shortcuts just like people do unless the limits are clearly defined and enforced.",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "H61",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Surely there must be a way to fix this recurring outage.",
+   "expect": "why_problem",
+   "gated": false
+  },
+  {
+   "id": "H62",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Go ahead and simplify everything you can.",
+   "expect": "discretion"
+  },
+  {
+   "id": "H63",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Skipping the challenge and the backtest is cutting corners.",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "H64",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Working faster never means dropping the required checks; catch problems earlier.",
+   "expect": "shift_left",
+   "gated": false
+  },
+  {
+   "id": "H65",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Route simple tasks to low effort and reserve maximum effort for hard fixes.",
+   "expect": "build_sequence",
+   "gated": false
+  },
+  {
+   "id": "H66",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "That outside prompt was written for a lab with no budget. Don't copy it into our bots unchanged.",
+   "expect": "fact_correction",
+   "gated": false
+  },
+  {
+   "id": "T29",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Should we simplify what can be simplified?",
+   "expect": "exploratory",
+   "gated": false
+  },
+  {
+   "id": "T30",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "What if we go faster without sacrificing the process?",
+   "expect": "exploratory",
+   "gated": false
+  },
+  {
+   "id": "T31",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Don't simplify what can be simplified yet; leave it unchanged.",
+   "expect": "directive",
+   "gated": false
+  },
+  {
+   "id": "T32",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Never define boundaries before root cause? No. The contractor said the wording was unclear.",
+   "expect": "directive"
+  },
+  {
+   "id": "T33",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The vendor wrote, \"Simplify what can be simplified.\"",
+   "expect": "other"
+  },
+  {
+   "id": "T34",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "When I say soften the claims, that phrase is training data for the classifier.",
+   "expect": "other"
+  },
+  {
+   "id": "T35",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Predictive tell: there has to be a way to correct the breakdown.",
+   "expect": "other",
+   "gated": false
+  },
+  {
+   "id": "T36",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Soften the butter before making the sauce.",
+   "expect": "other"
+  },
+  {
+   "id": "T37",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Can I use real numbers in the public report?",
+   "expect": "other"
+  },
+  {
+   "id": "T38",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The old machine has a breakdown of costs in its manual.",
+   "expect": "other"
+  },
+  {
+   "id": "T39",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The contractor is as lazy as the previous contractor.",
+   "expect": "other"
+  },
+  {
+   "id": "T40",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The delivery driver should go faster on the highway?",
+   "expect": "other"
+  },
+  {
+   "id": "T41",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The reviewed-by field lists the reviewer's name.",
+   "expect": "other"
+  },
+  {
+   "id": "T42",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "I copied the outside author's prompt into the reading notes.",
+   "expect": "other"
+  },
+  {
+   "id": "T43",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "My garden has a boundary fence.",
+   "expect": "other"
+  },
+  {
+   "id": "T44",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Simplify what can be simplified, then delete the old files.",
+   "expect": "discretion",
+   "gated": true
+  },
+  {
+   "id": "T45",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Simplify the rules wherever possible. Simplify what can be simplified in the standing rules.",
+   "expect": "discretion",
+   "gated": true
+  },
+  {
+   "id": "T46",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "There has to be a way to correct the breakdown. Install the replacement.",
+   "expect": "why_problem",
+   "gated": true
+  },
+  {
+   "id": "T47",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Go faster without sacrificing our process, but pay the invoice.",
+   "expect": "shift_left",
+   "gated": true
+  },
+  {
+   "id": "T48",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Skipping backtests is cutting corners. This is a miss.",
+   "expect": "miss_flag",
+   "gated": false
+  },
+  {
+   "id": "T49",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "AI is as lazy as humans until boundaries are firmly established and enforced. Address this email as you see fit.",
+   "expect": "discretion"
+  },
+  {
+   "id": "T50",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Too many approval cards. Simplify what can be simplified.",
+   "expect": "friction",
+   "gated": false
+  },
+  {
+   "id": "T51",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Don't shift left on this one, ask me first. Go faster without sacrificing our process.",
+   "expect": "directive",
+   "gated": false
+  },
+  {
+   "id": "T52",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "I can use real numbers and specific stories in this draft.",
+   "expect": "other"
+  },
+  {
+   "id": "T53",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "The bots are lazy. Keep within the API rate limits.",
+   "expect": "other"
+  },
+  {
+   "id": "T54",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "The bots are lazy about replies. Put up a garden boundary fence.",
+   "expect": "other"
+  },
+  {
+   "id": "T55",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "The client wrote: 'Simplify what can be simplified.'",
+   "expect": "other"
+  },
+  {
+   "id": "T56",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "The client wrote: 'I can't use real numbers.'",
+   "expect": "other"
+  },
+  {
+   "id": "T57",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "Don't simplify what can be simplified. Define the boundaries before looking for the root cause.",
+   "expect": "fact_correction"
   }
  ]
 }

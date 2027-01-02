@@ -2,11 +2,11 @@
 
 **A method for turning one person's recurring conversational signals into a tested, machine-checkable semantic layer for a team of assistant bots.**
 
-Version 0.1.0 (2027-01-01). Status: private draft for owner review.
+Version 0.2.0 (2027-01-02). Status: private draft for owner review.
 
 ## Abstract
 
-People who work with assistant bots develop shorthand: a remark that something "looked weird", a terse "shift left", a flat "No." Each phrase carries an instruction about *how* to respond, not only *what* to do. When bots misread that shorthand, the person repeats themselves, answers questions the bots could have answered, or approves routine steps. This repository documents a method that treats those phrases as a small, explicit ontology of interaction intents. The owner's own messages are mined across every bot, grouped into intent classes, labeled, split into tuning, held-out and adversarial sets, encoded as a deterministic classifier, challenged by outside models, and wired into the rule set and its commit checks. In the deployment studied here, 5,007 owner messages yielded 12 intent classes (later extended with frustration signals folded into the miss class). The classifier scored 49/49 on regression cases, 28/28 on red-team cases and 54/56 on held-out cases (96.4%), with 38/38 on held-out fix-intent cases. Classification costs zero model tokens per message.
+People who work with assistant bots develop shorthand: a remark that something "looked weird", a terse "shift left", a flat "No." Each phrase carries an instruction about *how* to respond, not only *what* to do. When bots misread that shorthand, the person repeats themselves, answers questions the bots could have answered, or approves routine steps. This repository documents a method that treats those phrases as a small, explicit ontology of interaction intents. The owner's own messages are mined across every bot, grouped into intent classes, labeled, split into tuning, held-out and adversarial sets, encoded as a deterministic classifier, challenged by outside models, and wired into the rule set and its commit checks. In the deployment studied here, 5,007 owner messages yielded 12 intent classes (later extended with frustration signals folded into the miss class). The classifier scored 65/65 on regression cases, 57/57 on red-team cases and 64/66 on held-out cases (97.0%), with 44/44 on held-out fix-intent cases. Classification costs zero model tokens per message.
 
 ## Motivation
 
@@ -67,7 +67,10 @@ Example figures from one deployment, measured on pseudonymized fixtures in `test
 | Version | Regression | Red-team | Held-out | Held-out fix-intent |
 |---|---|---|---|---|
 | 12 classes (initial) | 40/40 | 18/18 | 44/46 (95.7%) | 30/30 as recorded in the source change log |
-| 12 classes + frustration folded into miss flag (current) | 49/49 | 28/28 | 54/56 (96.4%) | 38/38 |
+| 12 classes + frustration folded into miss flag (0.1.0) | 49/49 | 28/28 | 54/56 (96.4%) | 38/38 |
+| 12 classes + governance and effort signals (0.2.0, current) | 65/65 | 57/57 | 64/66 (97.0%) | 44/44 |
+
+Version 0.1.0 on the 0.2.0 combined fixtures scored regression 51/65, red-team 50/57 and held-out 54/66. On the 133 original fixtures, version 0.2.0 returns exactly the same output as 0.1.0.
 
 Before the frustration patterns were added, the same combined fixtures scored regression 44/49, red-team 22/28 and held-out 50/56.
 
@@ -85,7 +88,7 @@ A recount of the initial held-out set finds 34 cases whose expected label is one
 
 ## Citation
 
-See `CITATION.cff`. Suggested citation: *Developing a Personal Ontology with Your Bot*, version 0.1.0, 2027.
+See `CITATION.cff`. Suggested citation: *Developing a Personal Ontology with Your Bot*, version 0.2.0, 2027.
 
 ## License
 

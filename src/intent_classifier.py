@@ -184,8 +184,113 @@ def frustration(t):
 FUCK_ANY = rx(FUCK + r"\s+with\s+me")
 FRUST_ACTION = "Treat as a miss: log it in the miss log with the root cause one step earlier, fix it within the gates, and lead the reply with what was fixed; no apology preamble and no options."
 
+# Governance and effort signals, folded into existing classes with signal-specific actions.
+# Each is checked after meta statements, negations, friction, frustration and explicit misses.
+GOV_SIGNALS = [
+    ("process_miss", "miss_flag", rx(
+        r"\b(?:not\s+(?:using|challeng\w*|backtest\w*|testing|ensuring|checking)|skipping|skipped|bypassing|ignoring)\b[^.?!]{0,260}?"
+        r"\b(?:challeng\w*|backtest\w*|checks?|process|standards?|reviews?)\b[^.?!]{0,160}?"
+        r"\b(?:lazy|laziness|cutting corners|cut corners|masking|a miss)\b"
+        r"|\bescape[ -]hatch(?:es)?\b[^.?!]{0,100}?\b(?:masking|masquerad\w*|cutting corners|cheat\w*|a miss)\b"
+        r"|\breviewed-by\s*:\s*[\"']?none\b[^.?!]{0,80}?\b(?:masking|cutting corners|a miss)\b"),
+     "Log the miss, complete every skipped required step (correct problem and boundaries, outside challenge, backtest), and close escape hatches that let a bypass look like a review."),
+    ("soften", "fact_correction", rx(
+        r"\bsoften (?:the |those |these |your |any )?(?:claims|conclusions|statements|language|wording)\b"
+        r"|\b(?:i|we) (?:can't|cannot|can not|couldn't|am unable to|are unable to) (?:use|share|include|publish|disclose|provide) "
+        r"(?:any |the )?(?:real|actual|specific|identifying|private|exact) (?:numbers|figures|data|stories|examples|names|details)\b"),
+     "Apply the owner's constraint: soften unsupported claims, and do not invent numbers, figures, stories or examples."),
+    ("boundaries", "fact_correction", rx(
+        r"\b(?:define|defining|establish|set|identify|set out)\s+(?:the\s+)?(?:problem(?:'s)?\s+)?(?:boundaries|boundary|scope|edges)\b[^.?!]{0,100}?\b(?:before|first|root causes?|causes?)\b"
+        r"|\b(?:can't|cannot|can not|don't|do not|never)\s+(?:find|hunt for|look for|search for)\s+(?:a |the )?root causes?\s+(?:until|without|before)\b"
+        r"|\bbefore\s+(?:you\s+)?(?:find\w*|hunt\w*|look\w*|search\w*|fix\w*)\s+(?:for\s+)?(?:the\s+|a\s+)?(?:root )?causes?\b[^.?!]{0,80}?\b(?:boundaries|boundary|scope|edges)\b"
+        r"|\b(?:crutch(?:es)?)\b[^.?!]{0,80}\bconstraints?\b|\bconstraints?\b[^.?!]{0,80}\bcrutch(?:es)?\b"
+        r"|\bcap\b[^.?!]{0,80}\bprotects?\b[^.?!]{0,100}\b(?:constraint|stays|keep)\b"),
+     "Define the problem and its boundaries before looking for a root cause. Keep a cap that protects a real boundary (budget, usage, safety gate); a cap that only hides an unfound cause is a crutch to fix."),
+    ("outside", "fact_correction", rx(
+        r"\b(?:never|don't|do not|dont|stop)\s+(?:paste|copy|insert|adopt|import|apply)\w*\s+[^.?!]{0,60}?\b(?:outside|external|someone else's|another author's|other people's|perfection)\b[^.?!]{0,40}?\bprompts?\b"
+        r"|\b(?:outside|external|other people's|perfection)\s+(?:perfection\s+)?prompts?\b[^.?!]{0,140}?\b(?:never|don't|do not|wholesale|unchanged|context|scoped)\b"
+        r"|\bprompt like that\b[^.?!]{0,120}?\b(?:damage|harm)\b"
+        r"|\boutside prompt\b[^.?!]{0,100}?\b(?:no budget|unconstrained|no financial constraints)\b"),
+     "Treat an outside prompt as scoped to its author's context and constraints. Take only the applicable idea, in our own words; never paste it wholesale into our bots."),
+    ("enforced", "build_sequence", rx(
+        r"\b(?:ai|bots?|models?|synthetic intelligence|you(?:'re| are)?(?: all)?)\b[^.?!]{0,100}?\b(?:lazy|lazily|shortcuts)\b"
+        r"|\b(?:until|unless)\s+(?:the\s+)?(?:boundaries|limits)\s+are\s+(?:(?:firmly|clearly)\s+)?(?:established|defined|set)\s+and\s+enforced\b"),
+     "Do not rely on written intent alone: define the problem's boundaries first and enforce them with checks, because AI takes the shortest path as humans do, only faster."),
+    ("root", "why_problem", rx(
+        r"\bthere (?:has to|must|should|needs to) be (?:a|some) way to (?:correct|fix|prevent|stop|solve|repair|resolve)\b"
+        r"|\bthere (?:has to|must) be (?:a|some) (?:real |permanent )?fix\b"),
+     "Find the root cause within the problem's boundaries and fix it permanently within the gates; do not settle for a restart, patch or workaround. Verify that the fix holds."),
+    ("simplify", "discretion", rx(
+        r"\bsimplify\s+(?:(?:what|whatever|anything|everything|wherever|all)\b[^.?!]{0,30}?\b(?:simplif\w*|can|possible)\b|wherever (?:you can|possible)"
+        r"|anything possible|everything possible)"),
+     "Simplify what can be simplified without losing meaning or required checks; keep existing gates (money, outside sends, installs, deletions, rule changes) and tell the owner what changed."),
+    ("process", "build_sequence", rx(
+        r"\b(?:challeng\w*|backtest\w*)\b[^\n]{0,160}?\b(?:those|these|the) (?:steps|checks) are (?:mandatory|required)\b|"
+        r"\b(?:follow|run|use|complete)\s+(?:the\s+|our\s+)?(?:standard|usual|required|mandatory)\s+(?:challenge|review|build|testing|backtest\w*)\b"
+        r"|\bfollow\s+(?:the\s+|our\s+)?(?:process|standards)\b[^.?!]{0,60}?\b(?:challenge|backtest\w*)\b"
+        r"|\b(?:challenge|backtest\w*|backtests?)\b[^.?!]{0,100}?\b(?:mandatory|required)\b"
+        r"|\b(?:don't|do not|dont|never|no)\s+(?:skip\w*\s+(?:the\s+|any\s+)?(?:challeng\w*|backtest\w*|checks?|process|steps?)|cut\w*\s+corners)\b"),
+     "Follow every required process step: confirm the problem and its boundaries, challenge the work with outside models, and backtest quality and fidelity. No escape hatch counts as completing a step."),
+    ("faster", "shift_left", rx(
+        r"^(?:please\s+|just\s+|now\s+|ok(?:ay)?[,.]?\s+)?(?:go|work|move|run|be)\s+faster\b"
+        r"|\b(?:go|going|work|working|move|moving)\s+fast(?:\s*er)?\b[^.?!]{0,80}?\b(?:ignore|ignoring|skip|skipping|sacrific\w*|drop\w*|bypass\w*)\b[^.?!]{0,40}?\b(?:standards?|process(?:es)?|checks?|steps?|quality)\b"
+        r"|\b(?:faster|quicker|speed up|be faster)\b[^.?!]{0,60}?\bwithout\s+(?:sacrificing|skipping|ignoring|dropping|weakening|bypassing)\s+(?:our\s+|the\s+|any\s+)?(?:process|standards?|checks?|steps?|quality)\b"
+        r"|\b(?:go|going)\s+fast\s*er\b[^.?!]{0,40}?\b(?:mean|means)\b[^.?!]{0,40}?\bignore\b"),
+     "Shift left: find ways to go faster by catching problems earlier, simplifying, and automating checks. Keep every required process step and standard; speed never justifies skipping a challenge or backtest."),
+    ("effort", "build_sequence", rx(
+        r"\bproportional(?:ly)?\s+(?:requirements|effort|to)\b[^.?!]{0,80}"
+        r"|\b(?:route|assign|set|match|choose|use)\b[^.?!]{0,60}?\beffort\b[^.?!]{0,60}?\b(?:proportion\w*|need\w*|task|tasks|complexity|requirements)\b"
+        r"|\b(?:route|assign|match)\b[^.?!]{0,60}?\b(?:low|medium|high|max|maximum)\s+effort\b"
+        r"|\b(?:proportional|proportionate)\s+effort\b"
+        r"|\brun\s+(?:at\s+)?medium\b[^.?!]{0,100}?\b(?:challeng\w*)\b[^.?!]{0,120}?\b(?:max|maximum)\b"),
+     "Future-state design: record the effort each task needs. Route work and set effort in proportion to the need; start at medium, have two adversarial models challenge it, and use maximum effort only for the fixes and edge cases. Do not dispute every finding."),
+]
+GOV_NEG = rx(r"\b(?:don't|do not|dont|never|no need to|not asking you to)\s+(?:just\s+)?$")
+GOV_QUESTION = rx(r"^(?:(?:what|how) about\b|what if\b|(?:should|could|would|can|do|does|did|is|are|will)\s+(?:we|i|you|it|they)\b)")
+GOV_META = rx(r"\bwhen i say\b|\btraining data\b|\bthe phrase\b")
+GOV_ATTRIBUTED = rx(
+    r"\b(?:said|says|wrote|writes|told me|quoted)\s*[:,]?\s*(?:\"[^\"]*\"|'(?:[^']|(?<=\w)'(?=\w))*')"
+    r"|\b(?:vendor|contractor|client|customer|author|reviewer|he|she|they)\s+(?:said|says|wrote)\b[^.!]*")
+
+def governance(t):
+    """Return (class, why, action) for governance signals, combining every signal in a compound message."""
+    if GOV_META.search(t) or GOV_QUESTION.search(t) or EXPLORE.search(t):
+        return None
+    s = GOV_ATTRIBUTED.sub(" ", t)
+    found = []
+    negated = False
+    for key, cls, pattern, action in GOV_SIGNALS:
+        for m in pattern.finditer(s):
+            if key == "enforced":
+                # A remark about laziness counts only when tied to enforced boundaries.
+                start = max([s.rfind(ch, 0, m.start()) for ch in ".!?;"] + [-1]) + 1
+                ends = [i for i in (s.find(ch, m.end()) for ch in ".!?;") if i != -1]
+                sentence = s[start:min(ends) if ends else len(s)]
+                if not rx(r"\b(?:boundaries|boundary|enforced|enforcement|guardrails)\b").search(sentence):
+                    continue
+            if GOV_NEG.search(s[:m.start()]):
+                # Skip this negated occurrence; another signal in the same message still applies.
+                negated = True
+                continue
+            found.append((m.start(), key, cls, action))
+            break
+    if not found:
+        if negated:
+            return ("directive", "the owner says not to apply the fix signal; follow the stated instruction", ACTIONS["directive"])
+        return None
+    found.sort(key=lambda x: x[0])
+    primary = next((f for f in found if f[1] == "process_miss"), found[0])
+    cls = primary[2]
+    actions = [primary[3]] + [f[3] for f in found if f is not primary]
+    # Keep an explicit delegation in the same message: the owner still wants the delegated task done.
+    if DISCRETION.search(s) and primary[1] != "process_miss":
+        cls = "discretion"
+        actions = [ACTIONS["discretion"]] + actions
+    return cls, "governance signal: " + ", ".join(f[1] for f in found), " ".join(dict.fromkeys(actions))
+
 def classify(message, prev=None):
     t = norm(message)
+    gov_action = None
     low = t.lower()
     cls, why = "other", "no signal pattern"
     question = t.endswith("?")
@@ -199,6 +304,8 @@ def classify(message, prev=None):
         cls, why = "miss_flag", "frustration treated as a miss"
     elif MISS.search(t):
         cls, why = "miss_flag", "miss flag"
+    elif (gov := governance(t)):
+        cls, why, gov_action = gov
     elif SHIFT.search(t) and not FUTURE_SOLVE.search(t):
         cls, why = "shift_left", "shift left / solve it / source the error"
     elif BUILD.search(t):
@@ -239,7 +346,7 @@ def classify(message, prev=None):
     fix = cls in FIX_CLASSES
     return {
         "class": cls,
-        "action": FRUST_ACTION if why == "frustration treated as a miss" else ACTIONS[cls],
+        "action": gov_action if gov_action is not None else FRUST_ACTION if why == "frustration treated as a miss" else ACTIONS[cls],
         "fix_intent": fix,
         "offer_options": False if fix or cls in ("discretion", "build_sequence") else None,
         "gated": bool(gates),

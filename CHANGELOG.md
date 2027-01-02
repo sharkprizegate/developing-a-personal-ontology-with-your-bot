@@ -2,6 +2,25 @@
 
 All notable changes to this repository are recorded here. Versions follow the scheme in `docs/updating.md`.
 
+## [0.2.0] - 2027-01-02
+
+### Added
+- Governance and effort signals folded into six existing classes: `fact_correction`, `build_sequence`, `why_problem`, `discretion`, `miss_flag` and `shift_left`. Each returns a signal-specific action; compound messages return every matched action. See `docs/ontology.md` §7.
+- 55 fixtures: regression 16, held-out 10, red-team 29 (including 5 from the outside challenge). Total: 188.
+- Six unit tests for signal-specific actions, every human gate, compound messages, escape hatches, proportional effort, and questions, quotations and negations.
+
+### Changed
+- Governance and effort signals are checked after explicit miss flags and before general `shift_left` patterns. This precedence change makes the release a minor version. No existing fixture's output changed.
+- Updated the README, citation, methodology, patterns (new window 2027-01-01 to 2027-01-02) and cost documents.
+
+### Results
+- Regression 65/65, red-team 57/57, held-out 64/66 (97.0%), held-out fix-intent 44/44. The two remaining held-out misses are the previously documented H43 and H45.
+- Original 133 fixtures: 131/133 before and after, with identical output for every fixture.
+- Outside-model challenge at medium effort: 2 calls, 12 findings, 5 accepted and fixed, 7 rejected, none disputed. Measured estimated cost USD 0.068903.
+
+### Notes
+- Gate rules and the output contract are unchanged. The repository remains private pending owner review.
+
 ## [0.1.0] - 2027-01-01
 
 ### Added

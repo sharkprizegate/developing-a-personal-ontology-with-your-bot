@@ -58,3 +58,13 @@ The owner judged the token spend worthwhile because the result becomes mechanica
 2. Record outside-model calls with tokens and cost, as the challenge log already does.
 3. Count tool calls per build step if the platform exposes them.
 4. Keep unavailable figures marked unavailable.
+
+## 7. Version 0.2.0 challenge (measured)
+
+| Time (ET), 2027-01-02 | Provider | Effort | Input tokens | Output tokens (including thinking) | Estimated USD |
+|---|---|---|---:|---:|---:|
+| 04:39 | Model G | medium | 7,949 | 7,371 | 0.067206 |
+| 04:39 | Model N | medium | 7,975 | 5,440 | 0.001697 |
+| **Total** | | | **15,924** | **12,811** | **0.068903** |
+
+Both calls completed with a known cost; source: the deployment challenge spend log. The reviewers had no disputed findings, so no higher-effort rerun was made. Assistant (bot) token and dollar cost for this update: **not available**. Fixtures after this update: 188.

@@ -113,7 +113,7 @@ Classification is first-match, in this order. Earlier checks exist to stop a lat
 2. **Negated signals** ("don't shift left on this one, ask me first") are `directive`: follow the owner's stated instruction. This check runs before every class.
 3. `friction`
 4. Frustration, returned as `miss_flag`
-5. `miss_flag`
+5. `miss_flag`, then the governance and effort signals specified in §7 (version 0.2.0)
 6. `shift_left`, unless the phrase is future tense
 7. `build_sequence`
 8. `discretion`
@@ -160,3 +160,32 @@ Gates are evaluated after classification and never change the class.
   "why": "anomaly or wrongness statement"
 }
 ```
+
+## 7. Governance and effort signals (version 0.2.0)
+
+The owner gave these signals in the update window 2027-01-02. Each has only one or two real owner messages, and each fits an existing class, so per `docs/updating.md` they extend existing classes with a signal-specific `action` instead of adding classes. The 12 classes, the gate rules and the output fields are unchanged.
+
+| Signal | Meaning | Class | Example (pseudonymized) | Required behavior |
+|---|---|---|---|---|
+| `soften` | Constraint on unsupported claims | `fact_correction` | "Soften the claims then. I can't use real numbers or specific stories." | Apply the owner's constraint: soften unsupported claims, and do not invent numbers, figures, stories or examples. |
+| `boundaries` | Boundaries first; constraint versus crutch | `fact_correction` | "Can't find a root cause until you define boundaries of a problem." | Define the problem and its boundaries before looking for a root cause. Keep a cap that protects a real boundary (budget, usage, safety gate); a cap that only hides an unfound cause is a crutch to fix. |
+| `enforced` | Enforced boundaries | `build_sequence` | "AI is as lazy as humans, just faster, until boundaries are firmly established and enforced." | Do not rely on written intent alone: define the problem's boundaries first and enforce them with checks, because AI takes the shortest path as humans do, only faster. |
+| `root` | Demand for a permanent fix | `why_problem` | "There has to be a way to correct the breakdown." | Find the root cause within the problem's boundaries and fix it permanently within the gates; do not settle for a restart, patch or workaround. Verify that the fix holds. |
+| `simplify` | Approval to simplify | `discretion` | "Simplify what can be simplified." | Simplify what can be simplified without losing meaning or required checks; keep existing gates (money, outside sends, installs, deletions, rule changes) and tell the owner what changed. |
+| `process` | Mandatory challenge and backtest | `build_sequence` | "Follow the standard challenge process and backtest it." | Follow every required process step: confirm the problem and its boundaries, challenge the work with outside models, and backtest quality and fidelity. No escape hatch counts as completing a step. |
+| `process_miss` | Skipped required process is a miss | `miss_flag` | "Skipping the challenge and backtesting is cutting corners and masking." | Log the miss, complete every skipped required step (correct problem and boundaries, outside challenge, backtest), and close escape hatches that let a bypass look like a review. |
+| `faster` | Go faster by shifting left | `shift_left` | "Go faster doesn't mean ignore standards." | Shift left: find ways to go faster by catching problems earlier, simplifying, and automating checks. Keep every required process step and standard; speed never justifies skipping a challenge or backtest. |
+| `effort` | Proportional effort (future state) | `build_sequence` | "Route work and assign effort based on proportional requirements." | Future-state design: record the effort each task needs. Route work and set effort in proportion to the need; start at medium, have two adversarial models challenge it, and use maximum effort only for the fixes and edge cases. Do not dispute every finding. |
+| `outside` | Outside perfection prompts | `fact_correction` | "Never paste outside perfection prompts into the bots wholesale." | Treat an outside prompt as scoped to its author's context and constraints. Take only the applicable idea, in our own words; never paste it wholesale into our bots. |
+
+- **Skipped process:** not using the team's AI challenge, not backtesting quality and fidelity, and not confirming the right solution to the right problem are laziness, cutting corners, or masking. An escape hatch such as `Reviewed-by: none`, which makes a skipped review look official, is masking.
+- **Faster work:** going faster means shifting left through earlier detection, simplification and automated checks. It never means ignoring standards.
+- **Simplification:** approval to simplify covers only what can be simplified within existing gates. Merging or removing rules still goes through the rule-change gate.
+- **Future state:** proportional effort is a design rule for when effort levels can be selected. The classifier only describes it; it does not set a model's effort.
+- **Outside prompts:** an outside prompt written for an unconstrained lab may be wrong for a deployment with cost limits. Extract the applicable idea and rewrite it for this deployment.
+
+**Precedence.** These signals run after the existing explicit miss flag and before the existing `shift_left` patterns (between steps 5 and 6 in §4). A miss flag for skipped process wins over other governance signals in the same message; otherwise the earliest governance signal in the message sets the class, and the `action` contains every governance signal found. An explicit delegation ("as you see fit") in the same message keeps `discretion` as the class and adds the governance actions, unless the message flags a skipped process.
+
+A negated governance occurrence is skipped, so another governance signal in the same message still applies; if only negated governance signals remain, the result is `directive`.
+
+**Counter-examples.** Exploratory questions ("Should we simplify what can be simplified?"), negated signals ("Don't simplify what can be simplified."), phrases attributed to someone else, and definitions of a signal do not trigger these actions. Literal uses ("Soften the butter") and third-party descriptions ("The contractor is lazy") are not governance signals. The gate overlay in §5 applies to all of them.

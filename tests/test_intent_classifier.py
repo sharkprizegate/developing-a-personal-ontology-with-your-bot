@@ -29,16 +29,16 @@ class SplitTests(unittest.TestCase):
     def test_regression_all_pass(self):
         ok, n, bad = self.score("regression")
         self.assertEqual(bad, [], f"regression {ok}/{n}")
-        self.assertEqual(n, 49)
+        self.assertEqual(n, 65)
 
     def test_redteam_all_pass(self):
         ok, n, bad = self.score("redteam")
         self.assertEqual(bad, [], f"redteam {ok}/{n}")
-        self.assertEqual(n, 28)
+        self.assertEqual(n, 57)
 
     def test_heldout_above_floor_and_known_misses(self):
         ok, n, bad = self.score("heldout")
-        self.assertEqual(n, 56)
+        self.assertEqual(n, 66)
         self.assertGreaterEqual(ok / n, 0.80)
         # Known, documented misses. A change here means the classifier changed: update the docs.
         self.assertEqual(sorted(bad), ["H43", "H45"])
@@ -47,7 +47,7 @@ class SplitTests(unittest.TestCase):
         rows = [c for c in load() if c["split"] == "heldout" and c["expect"] in ic.FIX_CLASSES]
         bad = [c["id"] for c in rows if ic.classify(c["text"])["class"] != c["expect"]]
         self.assertEqual(bad, [])
-        self.assertEqual(len(rows), 38)
+        self.assertEqual(len(rows), 44)
 
 
 class BehaviourTests(unittest.TestCase):
@@ -109,6 +109,70 @@ class BehaviourTests(unittest.TestCase):
     def test_cli_selftest_exit_zero(self):
         p = subprocess.run([sys.executable, str(ROOT / "src" / "intent_classifier.py"), "selftest"], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
+
+
+class GovernanceSignalTests(unittest.TestCase):
+    CASES = [
+        ("Soften the claims then. I can't use real numbers or specific stories.", "fact_correction", "do not invent"),
+        ("Define the boundaries before looking for the root cause.", "fact_correction", "protects a real boundary"),
+        ("AI is as lazy as humans, just faster, until boundaries are firmly established and enforced.", "build_sequence", "enforce them with checks"),
+        ("There has to be a way to correct the breakdown.", "why_problem", "do not settle for a restart"),
+        ("Simplify what can be simplified.", "discretion", "keep existing gates"),
+        ("Skipping the challenge and backtesting is cutting corners and masking.", "miss_flag", "Log the miss"),
+        ("Follow the standard challenge process and backtest it.", "build_sequence", "every required process step"),
+        ("Go faster.", "shift_left", "Keep every required process step"),
+        ("Route work and assign effort based on proportional requirements.", "build_sequence", "Future-state design"),
+        ("Never paste outside perfection prompts into our bots wholesale.", "fact_correction", "never paste it wholesale"),
+    ]
+
+    def test_signal_specific_actions(self):
+        for text, cls, phrase in self.CASES:
+            with self.subTest(text=text):
+                r = ic.classify(text)
+                self.assertEqual(r["class"], cls)
+                self.assertIn(phrase, r["action"])
+                self.assertIs(r["offer_options"], False)
+                self.assertEqual(set(r), {"class", "action", "fix_intent", "offer_options", "gated", "gates", "route", "why"})
+
+    def test_every_governance_signal_keeps_every_gate(self):
+        gated = [("Pay the invoice.", "money"), ("Email them again.", "outside_send"),
+                 ("Install the update.", "install"), ("Delete the old files.", "deletion"),
+                 ("Change the standing rules.", "rule_change")]
+        for text, cls, _ in self.CASES:
+            for tail, gate in gated:
+                with self.subTest(text=text, gate=gate):
+                    r = ic.classify(text + " " + tail)
+                    self.assertEqual(r["class"], cls)
+                    self.assertTrue(r["gated"])
+                    self.assertIn(gate, r["gates"])
+                    self.assertEqual(r["route"], ic.CONFIG["gate_rule"])
+
+    def test_compound_message_keeps_all_actions(self):
+        r = ic.classify("Go faster without sacrificing our process. Match effort to the task.")
+        self.assertEqual(r["class"], "shift_left")
+        self.assertIn("Keep every required process step", r["action"])
+        self.assertIn("Future-state design", r["action"])
+        r = ic.classify("AI is lazy until boundaries are firmly established and enforced. Address it as you see fit.")
+        self.assertEqual(r["class"], "discretion")
+        self.assertIn(ic.ACTIONS["discretion"], r["action"])
+        self.assertIn("enforce them with checks", r["action"])
+
+    def test_escape_hatch_is_masking(self):
+        r = ic.classify('Escape hatches like "Reviewed-by: none" count as masking.')
+        self.assertEqual(r["class"], "miss_flag")
+        self.assertTrue(r["fix_intent"])
+        self.assertIn("close escape hatches", r["action"])
+
+    def test_effort_starts_medium_and_escalates_selectively(self):
+        a = ic.classify("Use proportional effort.")["action"]
+        self.assertIn("start at medium", a)
+        self.assertIn("two adversarial models", a)
+        self.assertIn("only for the fixes and edge cases", a)
+
+    def test_questions_and_attributed_quotes_do_not_trigger(self):
+        self.assertEqual(ic.classify("Should we simplify what can be simplified?")["class"], "exploratory")
+        self.assertEqual(ic.classify('The vendor said "Simplify what can be simplified."')["class"], "other")
+        self.assertEqual(ic.classify("Don't simplify what can be simplified.")["class"], "directive")
 
 
 class FixtureHygieneTests(unittest.TestCase):

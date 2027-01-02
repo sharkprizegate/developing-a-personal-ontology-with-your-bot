@@ -4,8 +4,8 @@ message: "If you use this method or classifier, please cite it."
 type: software
 authors:
   - name: "The authors of Developing a Personal Ontology with Your Bot"
-version: 0.1.0
-date-released: 2027-01-01
+version: 0.2.0
+date-released: 2027-01-02
 license: MIT
 abstract: >-
   A method and deterministic classifier for turning one person's recurring
