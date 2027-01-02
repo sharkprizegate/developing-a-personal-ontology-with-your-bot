@@ -71,13 +71,16 @@ ACTIONS = {
     "why_problem": "Find the cause of the problem the owner asked about and fix it within the gates; answer the why in one line.",
     "fact_correction": "the owner's facts override: replace the bot's version with the owner's fact, drop the contradicted assumption, and do not ask the owner to reconfirm.",
     "exploratory": "Answer the question and give one recommendation; change nothing unless the owner also flags a problem.",
+    "failure_rescope": "System-level reassessment; no bot miss and no penalty.",
+    "outcome_unverified": "Verify the actual outcome before declaring the work done.",
     "approval_ack": "Proceed with the prior proposal within the gates; do not re-ask. 'This is the way' also locks the pattern as the standard.",
     "rejection": "Do not proceed with the prior proposal; apply any alternative the owner states.",
     "directive": "Do the stated task within the gates.",
     "other": "Handle normally under the standing rules.",
 }
 FIX_CLASSES = {"friction", "miss_flag", "shift_left", "anomaly_fix", "chase_repeat",
-               "delegation_pushback", "why_problem", "fact_correction"}
+               "delegation_pushback", "why_problem", "fact_correction",
+               "outcome_unverified"}
 
 def norm(t):
     t = unicodedata.normalize("NFKC", t or "")
@@ -129,7 +132,7 @@ GATE_PATTERNS = {
 INTERNAL = rx(r"\b(log|flag|record|note|index)\b")
 
 def gates_for(text, cls):
-    if cls not in FIX_CLASSES and cls not in ("discretion", "build_sequence", "directive", "approval_ack"):
+    if cls not in FIX_CLASSES and cls not in ("discretion", "build_sequence", "directive", "approval_ack", "failure_rescope"):
         return []
     hits = []
     for g, p in GATE_PATTERNS.items():
@@ -288,6 +291,86 @@ def governance(t):
         actions = [ACTIONS["discretion"]] + actions
     return cls, "governance signal: " + ", ".join(f[1] for f in found), " ".join(dict.fromkeys(actions))
 
+# System-level reassessment and unverified outcomes (0.3.0).
+RESCOPE_ACTION = (
+    "System-level flag, not a bot miss: do not log a miss or apply a penalty. Pause further attempts; do not simply stop and escalate. "
+    "Query past interactions for this problem, restate the problem in your own words (not copied from the ticket), "
+    "state its boundary and cause evidence, decide whether it is the right problem with the wrong solution or the wrong problem, "
+    "and name what the failures ruled out. Then choose the next attempt within the gates.")
+OUTCOME_ACTION = (
+    "Treat the work as incomplete: check the actual outcome against the source of record, attach that evidence, "
+    "and finish whatever is missing within the gates. Do not declare it done without proof.")
+SKIPPED_RESCOPE_ACTION = (
+    "Log the miss for skipping a due reassessment: complete the reassessment now, restating the problem in your own words "
+    "from past interactions, with the verdict and what the failures ruled out, before any further attempt.")
+
+_N = r"(?:[3-9]|[1-9]\d+|three|third|four|fourth|five|fifth|several|repeated)"
+SKIPPED_RESCOPE = rx(
+    r"\b(?:skip\w*|bypass\w*|ignored|didn't|did not|never)\s+(?:do\s+|doing\s+|perform\w*\s+)?(?:the\s+|a\s+|any\s+)?(?:required\s+|due\s+)?"
+    r"(?:re-?scop\w*|re-?evaluat\w*|re-?assess\w*)\b"
+    r"|\bno\s+(?:re-?scop\w*|re-?evaluat\w*|re-?assess\w*)\b[^.?!]{0,80}\b(?:happened|was done|occurred)\b")
+RESCOPE = rx(
+    r"\bafter\s+(?:the\s+)?" + _N + r"\s+(?:failed\s+|unsuccessful\s+)?(?:tries|try|attempts?|failures?|failed tries|times)\b"
+    r"|\b(?:tried|attempted|failed)\b[^.?!]{0,60}?\b" + _N + r"\s+(?:times|attempts|tries)\b"
+    r"|\b(?:wrong|incorrect) solution to the right problem\b|\bright problem\b[^.?!]{0,40}\bwrong solution\b"
+    r"|\b(?:restate|rewrite|rephrase|explain|describe|define|put)\s+(?:the\s+|this\s+|that\s+)?(?:problem|issue)\s+(?:in(?:to)?\s+)?(?:your|our)\s+own\s+(?:words|wording)\b"
+    r"|\b(?:restate|rewrite|rephrase|explain|describe|defining|restating)\s+(?:the\s+|this\s+|that\s+)?(?:problem|issue)\s+yourself\b"
+    r"|\brestat(?:e|ing|ement)\s+(?:of\s+)?(?:the\s+|a\s+|this\s+)?(?:problem|issue)\b"
+    r"|\b(?:re-?scope|re-?evaluat\w*|re-?assess\w*)\b[^.?!]{0,60}\b(?:is not|isn't|not)\s+(?:a\s+)?(?:bot\s+)?(?:miss|failure)\b"
+    r"|\bwhat\s+(?:the|those|these)\s+(?:failures|attempts|tries)\s+ruled out\b"
+    r"|\b(?:reconsider|reassess|re-evaluate|reevaluate)\b[^.?!]{0,60}\b(?:solving|addressing)\s+the\s+(?:right|wrong)\s+problem\b")
+OUTCOME = rx(
+    r"\b(?:90|ninety)\s*(?:%|percent)\s+(?:of\s+)?(?:an?\s+|the\s+)?(?:answer|solution|result|job)\b"
+    r"|\b(?:declared?|declaring|marked?|marking|called?|calling|said|told me|reported?|closed?|closing)\b[^.?!]{0,70}?"
+    r"\b(?:done|complete|completed|finished|fixed|solved|closed|resolved)\b[^.?!]{0,80}?"
+    r"\b(?:without|before)\s+(?:(?:any|the|its|actual)\s+)*(?:proof|verif\w*|check\w*|confirm\w*|evidence|prov\w*)\b"
+    r"|\b(?:don't|do not|dont|never)\s+(?:mark|declare|call|report)\w*\b[^.?!]{0,60}?\b(?:done|complete|completed|finished)\b"
+    r"[^.?!]{0,40}?\b(?:until|unless|before|without)\b[^.?!]{0,60}?\b(?:proof|outcome|result|verif\w*|eviden\w*|prov\w*)\b"
+    r"|\b(?:verify|check|confirm|prove)\s+(?:the\s+|your\s+|its\s+)?(?:actual\s+)?(?:outcome|result)s?\s+before\s+(?:you\s+)?"
+    r"(?:call\w*|mark\w*|declar\w*|clos\w*|report\w*|say\w*)\b"
+    r"|\b(?:closed|completed|finished|submitted)\b[^.?!]{0,40}[,;.]?\s*(?:but\s+)?where(?:'s|\s+is)\s+(?:the\s+)?(?:evidence|proof)\b"
+    r"|\b(?:skipped|skipping|missing|omitted)\s+(?:the\s+)?(?:outcome|result)\s+(?:check|verification)\b"
+    r"|\b(?:outcome|result)s?\s+(?:(?:was|were|is|are|has been|have been)\s+)?(?:unverified|not verified|never verified|not checked|never checked)\b"
+    r"|\b(?:never|didn't|did not|haven't|have not)\s+(?:checked|verified|confirmed)\s+(?:the\s+|that\s+the\s+)?(?:outcome|result)s?\b")
+
+def rescope_signals(t):
+    """Owner messages about reassessing a problem or proving an outcome."""
+    if GOV_META.search(t) or GOV_QUESTION.search(t) or EXPLORE.search(t):
+        return None
+    q = GOV_ATTRIBUTED.sub(" ", t)
+    skip = SKIPPED_RESCOPE.search(q)
+    res = RESCOPE.search(q)
+    out = OUTCOME.search(q)
+    # A numeric retry rule alone is not this signal unless it asks for reassessment.
+    if res and not rx(r"\b(?:problem|issue|re-?evaluat\w*|re-?assess\w*|re-?scop\w*|reconsider\w*|restat\w*|rethink|understand\w*|step back|wrong|ruled out|own words)\b").search(q):
+        res = None
+    if skip:
+        prefix = q[:skip.start()]
+        if rx(r"\b(?:don't|do not|dont|never|no need to)\s+$").search(prefix):
+            return ("build_sequence", "the owner requires a due reassessment", SKIPPED_RESCOPE_ACTION.replace(
+                "Log the miss for skipping a due reassessment: complete", "Do not skip a due reassessment: complete"))
+        # "never reassessed" etc. are skipped checks; require context about repeated failures.
+        if rx(r"\b(?:re-?scop\w*|re-?assess\w*|re-?evaluat\w*)\b|" + _N + r"\s+(?:failed\s+)?(?:tries|attempts|failures)").search(q):
+            return ("miss_flag", "skipped a due reassessment", SKIPPED_RESCOPE_ACTION)
+    if skip and not res and not out:
+        return None
+    if res and GOV_NEG.search(q[:res.start()]):
+        return ("directive", "the owner says not to apply the fix signal; follow the stated instruction", ACTIONS["directive"])
+    found = []
+    if res:
+        found.append((res.start(), "failure_rescope", RESCOPE_ACTION))
+    if out:
+        found.append((out.start(), "outcome_unverified", OUTCOME_ACTION))
+    if not found:
+        return None
+    found.sort(key=lambda x: x[0])
+    return found[0][1], "reassessment signal: " + ", ".join(f[1] for f in found), " ".join(f[2] for f in found)
+
+# The owner saying that a reassessment itself is not a miss must not be read as a miss flag.
+NOT_A_RESCOPE_MISS = rx(
+    r"\b(?:re-?scop\w*|restat\w*|re-?evaluat\w*|re-?assess\w*)\b[^.?!]{0,80}?\b(?:is not|isn't|not)\s+(?:a\s+)?(?:bot\s+)?(?:miss|failure)\b"
+    r"|\b(?:don't|do not|dont|never)\s+(?:log|flag|mark|record|consider|grade)\w*\s+(?:it|this|that|a rescope|the rescope|the restatement)\s+(?:as\s+)?(?:a\s+)?(?:miss|failure)\b")
+
 def classify(message, prev=None):
     t = norm(message)
     gov_action = None
@@ -302,8 +385,16 @@ def classify(message, prev=None):
         cls, why = "friction", "too many cards/steps/questions"
     elif frustration(t):
         cls, why = "miss_flag", "frustration treated as a miss"
+    elif NOT_A_RESCOPE_MISS.search(t) and (rescope := rescope_signals(t)) and rescope[0] in ("failure_rescope", "outcome_unverified"):
+        cls, why, gov_action = rescope
+        remaining = NOT_A_RESCOPE_MISS.sub(" ", t)
+        if MISS.search(remaining):
+            cls, why = "miss_flag", "miss flag"
+            gov_action = ACTIONS["miss_flag"] + " " + gov_action
     elif MISS.search(t):
         cls, why = "miss_flag", "miss flag"
+    elif (rescope := rescope_signals(t)):
+        cls, why, gov_action = rescope
     elif (gov := governance(t)):
         cls, why, gov_action = gov
     elif SHIFT.search(t) and not FUTURE_SOLVE.search(t):
@@ -348,7 +439,7 @@ def classify(message, prev=None):
         "class": cls,
         "action": gov_action if gov_action is not None else FRUST_ACTION if why == "frustration treated as a miss" else ACTIONS[cls],
         "fix_intent": fix,
-        "offer_options": False if fix or cls in ("discretion", "build_sequence") else None,
+        "offer_options": False if fix or cls in ("discretion", "build_sequence", "failure_rescope") else None,
         "gated": bool(gates),
         "gates": gates,
         "route": CONFIG["gate_rule"] if gates else "owner bot",
@@ -401,11 +492,16 @@ def main():
             return 0 if not fails else 1
         # Regression and red-team cases must all pass; held-out must reach the 80% review floor.
         data = json.loads(Path(a.cases).read_text())["cases"]
+        reassessment_bad = False
+        if Path(a.cases).resolve() == CASES.resolve():
+            sys.path.insert(0, str(HERE))
+            import history_context
+            reassessment_bad = bool(history_context.selftest()[2])
         held = [c for c in data if c["split"] == "heldout"]
         held_bad = sum(1 for f in fails if f[0].startswith("H"))
         hard_fail = any(not f[0].startswith("H") for f in fails)
         held_ok = not held or (len(held) - held_bad) / len(held) >= 0.80
-        return 0 if not hard_fail and held_ok else 1
+        return 0 if not hard_fail and held_ok and not reassessment_bad else 1
     if a.cmd == "classify":
         msg = a.message if a.message is not None else sys.stdin.read()
         res = classify(msg)

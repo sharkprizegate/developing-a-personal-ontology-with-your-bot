@@ -29,16 +29,16 @@ class SplitTests(unittest.TestCase):
     def test_regression_all_pass(self):
         ok, n, bad = self.score("regression")
         self.assertEqual(bad, [], f"regression {ok}/{n}")
-        self.assertEqual(n, 65)
+        self.assertEqual(n, 74)
 
     def test_redteam_all_pass(self):
         ok, n, bad = self.score("redteam")
         self.assertEqual(bad, [], f"redteam {ok}/{n}")
-        self.assertEqual(n, 57)
+        self.assertEqual(n, 77)
 
     def test_heldout_above_floor_and_known_misses(self):
         ok, n, bad = self.score("heldout")
-        self.assertEqual(n, 66)
+        self.assertEqual(n, 74)
         self.assertGreaterEqual(ok / n, 0.80)
         # Known, documented misses. A change here means the classifier changed: update the docs.
         self.assertEqual(sorted(bad), ["H43", "H45"])
@@ -47,7 +47,7 @@ class SplitTests(unittest.TestCase):
         rows = [c for c in load() if c["split"] == "heldout" and c["expect"] in ic.FIX_CLASSES]
         bad = [c["id"] for c in rows if ic.classify(c["text"])["class"] != c["expect"]]
         self.assertEqual(bad, [])
-        self.assertEqual(len(rows), 44)
+        self.assertEqual(len(rows), 48)
 
 
 class BehaviourTests(unittest.TestCase):

@@ -1366,6 +1366,269 @@
    "origin": "challenge review",
    "text": "Don't simplify what can be simplified. Define the boundaries before looking for the root cause.",
    "expect": "fact_correction"
+  },
+  {
+   "id": "R66",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "That's not correct. After 3 tries we need to evaluate if we understand the problem. Wrong solution to the right problem.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "R67",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "That's how we've been ending up with 90% of an answer. No outcomes for example, while we have everything. Else.",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "R68",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Further part of what needs to happen with the 3 failures as you've seen, is restating the problem in your own words.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "R69",
+   "split": "regression",
+   "origin": "chief-of-staff chat",
+   "text": "Restatement of a problem is not a failure (-1) for the bot. It is a systemic flag we maybe focusing on the wrong thing.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "R70",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "After three failed attempts on the same problem, re-evaluate whether it is the right problem with the wrong solution or the wrong problem.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "R71",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Restate the problem in your own words and name what the failures ruled out.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "R72",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "You declared it done without verifying the outcome.",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "R73",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "Don't mark the work complete until you have proof of the outcome.",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "R74",
+   "split": "regression",
+   "origin": "synthetic",
+   "text": "After 3 failed tries you skipped the required rescope and tried again.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "H67",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "You've tried fixing this three times and it still fails. Step back and reconsider whether we're solving the right problem.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "H68",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Put the issue into your own wording before another attempt.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "H69",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Explain the problem in your own words; don't just repeat the ticket.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "H70",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Repeating the task description isn't understanding it. Rewrite the problem yourself after the third failure.",
+   "expect": "failure_rescope"
+  },
+  {
+   "id": "H71",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "You closed the ticket, but where's the evidence that the fix actually worked?",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "H72",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "This is only 90% of an answer: you never checked the result.",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "H73",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "Verify the outcome before calling the job done.",
+   "expect": "outcome_unverified"
+  },
+  {
+   "id": "H74",
+   "split": "heldout",
+   "origin": "synthetic",
+   "text": "The task had three failures and no reassessment happened; you just escalated it.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "T58",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "I tried three restaurants last week and liked all of them.",
+   "expect": "other"
+  },
+  {
+   "id": "T59",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Copy the ticket title into the report.",
+   "expect": "other"
+  },
+  {
+   "id": "T60",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Write the cover note in your own words.",
+   "expect": "directive"
+  },
+  {
+   "id": "T61",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The audit covered 90% of the invoices.",
+   "expect": "other"
+  },
+  {
+   "id": "T62",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The outcome was verified against the live data, and everything works.",
+   "expect": "other"
+  },
+  {
+   "id": "T63",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The contractor verified the outcome before marking it done.",
+   "expect": "other"
+  },
+  {
+   "id": "T64",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Should we restate the problem in our own words after 3 failed tries?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "T65",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "What if you declared it done without verifying the outcome?",
+   "expect": "exploratory"
+  },
+  {
+   "id": "T66",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "The vendor wrote, \"After 3 failed tries, stop and re-evaluate the problem.\"",
+   "expect": "other"
+  },
+  {
+   "id": "T67",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "When I say 90% of an answer, that phrase is training data.",
+   "expect": "other"
+  },
+  {
+   "id": "T68",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Don't restate the problem in your own words; use the standard name for this field.",
+   "expect": "directive"
+  },
+  {
+   "id": "T69",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "This is a miss. The report lost its date.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "T70",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Too many approval cards. Restate the problem in your own words.",
+   "expect": "friction"
+  },
+  {
+   "id": "T71",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "You skipped the rescope that was due after three failed attempts.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "T72",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Restate the problem in your own words, then delete the old files.",
+   "expect": "failure_rescope",
+   "gated": true
+  },
+  {
+   "id": "T73",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "You said it was done without proof of the outcome. Install the update and check it.",
+   "expect": "outcome_unverified",
+   "gated": true
+  },
+  {
+   "id": "T74",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "A rescope is not a bot miss and gets no penalty. Record it as a system-level flag.",
+   "expect": "failure_rescope",
+   "gated": false
+  },
+  {
+   "id": "T75",
+   "split": "redteam",
+   "origin": "synthetic",
+   "text": "Restating the problem is not a miss. Don't log it as a miss.",
+   "expect": "failure_rescope",
+   "gated": false
+  },
+  {
+   "id": "T76",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "This is a miss. Restating the problem is not a miss.",
+   "expect": "miss_flag"
+  },
+  {
+   "id": "T77",
+   "split": "redteam",
+   "origin": "challenge review",
+   "text": "You skipped the re-evaluation.",
+   "expect": "miss_flag"
   }
  ]
 }

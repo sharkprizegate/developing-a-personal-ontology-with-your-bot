@@ -47,12 +47,16 @@ The corpus itself is private and is not included in this repository.
 
 | Split | Purpose | Initial | Current |
 |---|---|---:|---:|
-| Regression | Tuning set; must pass completely | 40 | 65 |
-| Held-out | Scored after tuning; review floor 80% | 46 | 66 |
-| Red-team | Adversarial and challenge-derived cases; must pass completely | 18 | 57 |
-| **Total** | | **104** | **188** |
+| Regression | Tuning set; must pass completely | 40 | 74 |
+| Held-out | Scored after tuning; review floor 80% | 46 | 74 |
+| Red-team | Adversarial and challenge-derived cases; must pass completely | 18 | 77 |
+| **Total** | | **104** | **225** |
 
 Of the 133 cases in version 0.1.0, 97 are real owner messages and 36 are synthetic or challenge-derived. Version 0.2.0 adds 55 cases: 11 excerpts of real owner messages (some from the same compound messages) and 44 synthetic or challenge-derived cases, for 108 real and 80 synthetic or challenge-derived cases in total. The 10 new held-out cases were written before the new patterns were implemented; none was moved to regression. Each of the governance and effort signals has only one or two real owner messages, so their coverage needs review against new owner messages. The held-out set was drawn before the final tuning pass and scored afterwards. Because the same team built and labeled the sets, the held-out score is a check against overfitting to the tuning cases, not an independent evaluation.
+
+Version 0.3.0 adds 37 classifier cases: 9 regression, 8 held-out and 20 red-team. Four regression cases are excerpts of real owner messages; the other added cases are synthetic or challenge-derived. By the `origin` field, the 225 current classifier cases are 109 from chat roles and 116 synthetic or challenge-derived. A recount of version 0.2.0 gives 105 and 83, rather than the 108 and 80 stated above for that version.
+
+A separate file, `tests/fixtures/reassessment.json`, contains 23 synthetic checks of history queries, reassessments and outcomes: 5 regression, 3 held-out and 15 red-team. The default self-test and the unit tests run both files. The new held-out cases were written before implementation.
 
 ## 6. Red-teaming and challenge
 
@@ -61,6 +65,8 @@ Of the 133 cases in version 0.1.0, 97 are real owner messages and 36 are synthet
 - **Enforcement test:** in an isolated sandbox copy, a valid change passed the commit check, and the check rejected a removed bot pointer, a commented-out shared rule section, an altered pointer, and deletion of the checker.
 
 For version 0.2.0, the same two outside models reviewed the masked diff in one parallel round at medium effort. They raised 12 findings and had no disputed findings. Five were accepted and fixed; seven were rejected with reasons. There was no escalation.
+
+For version 0.3.0, two outside models raised 12 findings at medium effort, with none disputed. Accepted findings were fixed: escalation without reassessment, missing outcome-status field, default metadata for a valid rescope, detection of a skipped re-evaluation, and preserving a separate explicit miss. The higher-effort review of those fixes returned no usable results because both models reached the output cap. A medium retry completed for one model only; its three findings were rejected with reasons. The fix diff was then split into two masked chunks by fix area, and both models completed each chunk at medium effort. Two findings about combined messages were fixed, and both models reviewed that further fix.
 
 ## 7. Metrics
 
@@ -76,6 +82,7 @@ For version 0.2.0, the same two outside models reviewed the masked diff in one p
 | 12 classes | 40/40 | 18/18 | 44/46 (95.7%) | 30/30 (source record) |
 | + frustration in miss flag | 49/49 | 28/28 | 54/56 (96.4%) | 38/38 |
 | + governance and effort signals (0.2.0) | 65/65 | 57/57 | 64/66 (97.0%) | 44/44 |
+| + reassessment and outcome checks (0.3.0) | 74/74 | 77/77 | 72/74 (97.3%) | 48/48 |
 
 Known held-out misses: H43, a dismissed "Weird. Whatever" read as a directive; H45, future-tense "we will solve it entirely" not read as an acknowledgement.
 

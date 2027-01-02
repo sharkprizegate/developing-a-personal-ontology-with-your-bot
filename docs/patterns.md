@@ -85,3 +85,16 @@ Counts are measured classifier hits after this update, one per signal per messag
 Under the previous classifier, 134 of the 170 messages were `other` and 15 were `directive`. Of those 149, 21 were followed in the same chat by an owner message containing a correction-like or frustration word (a broad text match, including later unrelated replies). The update adds only the governance and effort signals the owner asked to record; other residual messages, including general expressions of frustration, remain for a later review.
 
 The previous classifier labeled 13 messages in this window as fix-intent. A manual read of the bot replies found that 9 were fixed, adopted or had the fix started (9/13, 69%); 1 was deferred because the owner deferred it; 1 reply was unclear; and 2 had no matching reply recorded. None of the recorded replies offered a menu of options. After this update, 15 messages are fix-intent, and the same reading gives 12/15 (80%). The expected benefit of the new signals is that "go faster" and "simplify" stop being read as permission to skip process or gates. That benefit is **expected**, not measured.
+
+## 7. Update window: 2027-01-02 04:40 ET to 08:17 ET
+
+The local transcripts of the owner's bots contained 31 messages recorded in the user role in this window. One relayed message was dropped, leaving **30 owner messages**. Relayed messages that the transcript search does not return are not included in either count.
+
+| Pattern | Class | Owner messages | Required response |
+|---|---|---:|---|
+| Reassess after repeated failures; restate in own words | `failure_rescope` | 2 | System-level reassessment from historical context; no bot miss or penalty |
+| 90% of an answer; missing outcome | `outcome_unverified` | 1 | Verify the actual outcome and record evidence |
+
+The previous classifier labeled 23 messages `other` and 1 `directive`. Of these, 4 were followed in the same chat by an owner message containing a correction-like or frustration word (the same broad text match as §6). Three messages change classification in this update; the other residual messages remain for later review.
+
+Before this update, 5 messages were fix-intent. A manual read of the replies found that 4 were fixed, adopted or started (4/5, 80%); the remaining message was the owner correcting his own count. No recorded reply offered a menu of options. After this update, 5 messages are also fix-intent: the repeated-failure correction became a system-level reassessment, and the message about missing outcomes became `outcome_unverified`; 4 of these 5 replies fixed, adopted or started the requested work, and the fifth was again the owner correcting his own count. The expected benefit is fewer repeated attempts at the wrong problem and fewer incomplete results declared done. That benefit is **expected**, not measured for this release; the owner has described restating problems as a large reduction in cost and build time.

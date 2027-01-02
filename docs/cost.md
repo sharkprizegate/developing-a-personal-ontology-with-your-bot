@@ -68,3 +68,23 @@ The owner judged the token spend worthwhile because the result becomes mechanica
 | **Total** | | | **15,924** | **12,811** | **0.068903** |
 
 Both calls completed with a known cost; source: the deployment challenge spend log. The reviewers had no disputed findings, so no higher-effort rerun was made. Assistant (bot) token and dollar cost for this update: **not available**. Fixtures after this update: 188.
+
+## 8. Version 0.3.0 challenge (measured)
+
+| Time (ET), 2027-01-02 | Review | Provider | Input tokens | Output tokens (including thinking) | Estimated USD | Response |
+|---|---|---|---:|---:|---:|---|
+| 08:21 | medium, initial | Model G | 6867 | 5860 | 0.054251 | finished |
+| 08:21 | medium, initial | Model N | 6865 | 2017 | 0.000981 | finished |
+| 08:23 | high, fixes | Model G | 2191 | 7996 | 0.063256 | incomplete |
+| 08:24 | high, fixes | Model N | 2208 | 8000 | 0.001639 | empty |
+| 08:24 | medium retry, fixes | Model N | 2137 | 4094 | 0.000929 | finished |
+| 08:25 | medium retry, fixes | Model G | 2199 | 7996 | 0.063269 | incomplete |
+| 08:28 | medium, split history fixes | Model G | 1267 | 1749 | 0.015018 | finished |
+| 08:28 | medium, split history fixes | Model N | 1232 | 4164 | 0.000860 | finished |
+| 08:28 | medium, split classifier fixes | Model N | 741 | 2679 | 0.000549 | finished |
+| 08:28 | medium, split classifier fixes | Model G | 758 | 2265 | 0.018125 | finished |
+| 08:29 | medium, combined-message fix | Model N | 692 | 1386 | 0.000312 | finished |
+| 08:30 | medium, combined-message fix | Model G | 740 | 2794 | 0.022065 | finished |
+| **Total** | | | | | **0.241253** | |
+
+Source: the deployment challenge spend log. The higher-effort review of the fixes used the highest thinking level supported by the harness; both models exhausted the 8,000-token output cap and returned no usable findings. A medium-effort retry returned findings from Model N only. The fix diff was then split into two masked chunks, one per fix area; both models completed both chunks at medium effort, as well as a further medium review of the resulting combined-message fix. These three later reviews cost USD 0.056929. Caps were unchanged. Assistant (bot) token and dollar cost for this update: **not available**. Classifier fixtures after this update: 225, plus 23 reassessment checks.

@@ -10,7 +10,7 @@ This document specifies the intent classes of the personal ontology, the precede
 
 ## 2. Class inventory
 
-The deployment defines 12 numbered intent classes. The classifier also returns three residual labels: `rejection` (a bare "No.", specified inside class 12), `directive` (an ordinary instruction), and `other` (no signal).
+The deployment defines 14 numbered intent classes (12 initially, plus two added in version 0.3.0). The classifier also returns three residual labels: `rejection` (a bare "No.", specified inside class 12), `directive` (an ordinary instruction), and `other` (no signal).
 
 | # | Class id | Name | Fix intent |
 |---|---|---|---|
@@ -26,11 +26,13 @@ The deployment defines 12 numbered intent classes. The classifier also returns t
 | 10 | `fact_correction` | Fact correction | yes |
 | 11 | `exploratory` | Exploratory question | no |
 | 12 | `approval_ack` | Approval / acknowledgement | no |
+| 13 | `failure_rescope` | System-level reassessment after repeated failures | no (system-level; no options, gates apply) |
+| 14 | `outcome_unverified` | Outcome unverified | yes |
 | – | `rejection` | Bare rejection | no |
 | – | `directive` | Ordinary instruction | no |
 | – | `other` | No signal | no |
 
-"Fix intent" means the owner wants the problem corrected, not a menu of choices. For fix-intent classes, and for discretion and build sequence, `offer_options` is `false`.
+"Fix intent" means the owner wants the problem corrected, not a menu of choices. For fix-intent classes, and for discretion, build sequence and failure rescope, `offer_options` is `false`.
 
 ## 3. Class definitions
 
@@ -113,7 +115,7 @@ Classification is first-match, in this order. Earlier checks exist to stop a lat
 2. **Negated signals** ("don't shift left on this one, ask me first") are `directive`: follow the owner's stated instruction. This check runs before every class.
 3. `friction`
 4. Frustration, returned as `miss_flag`
-5. `miss_flag`, then the governance and effort signals specified in §7 (version 0.2.0)
+5. `miss_flag` (after an owner statement that a rescope is not a miss), then `failure_rescope` and `outcome_unverified` (§8), then the governance and effort signals specified in §7 (version 0.2.0)
 6. `shift_left`, unless the phrase is future tense
 7. `build_sequence`
 8. `discretion`
@@ -189,3 +191,21 @@ The owner gave these signals in the update window 2027-01-02. Each has only one 
 A negated governance occurrence is skipped, so another governance signal in the same message still applies; if only negated governance signals remain, the result is `directive`.
 
 **Counter-examples.** Exploratory questions ("Should we simplify what can be simplified?"), negated signals ("Don't simplify what can be simplified."), phrases attributed to someone else, and definitions of a signal do not trigger these actions. Literal uses ("Soften the butter") and third-party descriptions ("The contractor is lazy") are not governance signals. The gate overlay in §5 applies to all of them.
+
+## 8. Repeated failures and unverified outcomes (version 0.3.0)
+
+### 8.1 Reassess after repeated failures (`failure_rescope`)
+- **Definition:** a system-level flag that the team may be focusing on the wrong problem or the wrong solution. After three failed attempts on the same problem, the bot must reassess before another attempt; the owner does not need to send a message, because `history_context.query_history` raises the flag from recorded interactions.
+- **Triggers:** "After 3 tries we need to evaluate if we understand the problem", "wrong solution to the right problem", "restate the problem in your own words", "name what the failures ruled out".
+- **Required behavior:** pause further attempts. Do not just stop and escalate. Query past interactions as described in `docs/history-context.md`; restate the problem in the agent's own words, not copied from the ticket; state the boundary and cause evidence; decide whether it is the **right problem with the wrong solution** or the **wrong problem**; and name **what the failures ruled out**. Only then start another attempt. Restating the problem this way has reduced cost and build time.
+- **Grading:** restating or reassessing a problem is **not a failure of the bot**. Record `level` as `system` and `penalty` as `0`; do not map it to `miss_flag`, log a bot miss, or deduct points. Skipping a rescope that is due, by retrying or escalating without one, **is** `miss_flag`.
+- **Output:** `fix_intent` is `false` because this is a system-level reassessment rather than a correction attributed to the bot. `offer_options` is `false`, and human gates still apply.
+- **Counter-examples:** three successful attempts or unrelated uses of "three"; writing an unrelated note in one's own words; an exploratory question; a negated instruction; a quoted instruction from someone else.
+
+### 8.2 Outcome unverified (`outcome_unverified`)
+- **Definition:** work is declared done, or is about to be declared done, without proof of the actual outcome. The owner describes this as delivering "90% of an answer". Skipping the outcome check is the same incomplete work as repeating an attempt without reassessing.
+- **Triggers:** "90% of an answer", "you declared it done without verifying the outcome", "verify the outcome before calling the job done", a skipped outcome check.
+- **Required behavior:** treat the work as incomplete, check the actual outcome against the source of record, record the evidence, and finish what is missing. If this reveals a third failed attempt, perform the `failure_rescope` procedure.
+- **Counter-examples:** a reported percentage unrelated to an incomplete answer; work whose outcome was verified; an exploratory question.
+
+**Precedence.** An owner statement that a rescope is not a bot miss, or an instruction not to log an unverified outcome as a miss, is checked after friction and frustration and before explicit miss flags, regardless of sentence order. A separate explicit miss still makes the message miss_flag and preserves the actions for every matched signal. Otherwise these signals are checked after explicit miss flags and before the governance signals in §7. A message that names skipped reassessment is `miss_flag`. If a message contains both new signals, the earliest one sets the class and the action includes both.

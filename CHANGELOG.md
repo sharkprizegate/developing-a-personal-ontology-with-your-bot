@@ -2,6 +2,23 @@
 
 All notable changes to this repository are recorded here. Versions follow the scheme in `docs/updating.md`.
 
+## [0.3.0] - 2027-01-02
+
+### Added
+- `failure_rescope`: a system-level reassessment after three failed attempts, requiring an own-words restatement, a verdict on the problem or solution, and what the failures ruled out. It carries no bot miss or penalty; skipping a due reassessment is `miss_flag`.
+- `outcome_unverified`: work declared done without proof of the actual outcome.
+- `src/history_context.py` and `docs/history-context.md` for querying past interactions and checking reassessments and outcomes.
+- 37 classifier fixtures (9 regression, 8 held-out, 20 red-team), 23 reassessment-check fixtures, and eight unit tests.
+
+### Results
+- Regression 74/74, red-team 77/77, held-out 72/74 (97.3%), held-out fix-intent 48/48; reassessment checks 23/23.
+- Both outside models completed the split review of the fixes and the review of a further fix: when the owner says not to log a miss, a message reporting an unverified outcome is handled independently of sentence order, and a separate miss preserves every matched action.
+- All 188 previous classifier fixtures return identical output. The remaining held-out misses are the previously documented H43 and H45.
+- Outside-model challenge cost: USD 0.241253 (measured estimate). See `docs/cost.md`.
+
+### Notes
+- Human gates and the classifier's output fields are unchanged. This version is held for owner review before any push.
+
 ## [0.2.0] - 2027-01-02
 
 ### Added

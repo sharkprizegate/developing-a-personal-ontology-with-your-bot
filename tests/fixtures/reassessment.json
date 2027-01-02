@@ -1,0 +1,602 @@
+{
+ "history": {
+  "note": "Pseudonymized historical-context and reassessment cases. The three attempts are synthetic illustrations built around one generalized interaction.",
+  "records": [
+   {
+    "id": "E1",
+    "problem_id": "signal-delivery",
+    "at": "2027-01-01T09:00:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "summary": "The instruction files of several assistant bots were rewritten to tell them to read fewer update messages.",
+    "cause_evidence": "Bots were still reading the whole shared update log when they started.",
+    "topic": [
+     "updates",
+     "log",
+     "delivery"
+    ]
+   },
+   {
+    "id": "E2",
+    "problem_id": "signal-delivery",
+    "at": "2027-01-01T10:00:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "summary": "The same instructions were reworded again to say that each bot should read only updates addressed to it.",
+    "ruled_out": [
+     "The wording of the bot instructions was not the main cause: the bots followed the new wording and stopped receiving needed updates."
+    ],
+    "topic": [
+     "updates",
+     "log",
+     "delivery"
+    ]
+   },
+   {
+    "id": "E3",
+    "problem_id": "signal-delivery",
+    "at": "2027-01-01T11:00:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "summary": "Filtered reading was enabled for all affected bots, but most updates in the shared log had no recipient tag.",
+    "owner_correction": "Is the log properly tagging the recipients? A common failure point would be nothing tagging them.",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "topic": [
+     "updates",
+     "log",
+     "delivery"
+    ]
+   },
+   {
+    "id": "E4",
+    "problem_id": "other-problem",
+    "at": "2027-01-01T11:30:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "summary": "A scheduled report failed to generate.",
+    "topic": [
+     "reports"
+    ]
+   },
+   {
+    "id": "E5",
+    "problem_id": "signal-delivery",
+    "at": "2027-01-01T12:00:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "relayed": true,
+    "summary": "A relayed duplicate of an earlier failure.",
+    "topic": [
+     "updates",
+     "log",
+     "delivery"
+    ]
+   },
+   {
+    "id": "E6",
+    "problem_id": "signal-delivery",
+    "at": "2027-01-01T14:00:00-05:00",
+    "kind": "attempt",
+    "result": "failure",
+    "summary": "A later event that must not appear when querying earlier history.",
+    "topic": [
+     "updates",
+     "log",
+     "delivery"
+    ]
+   }
+  ]
+ },
+ "cases": [
+  {
+   "id": "R-R01",
+   "split": "regression",
+   "kind": "query",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T12:30:00-05:00"
+   },
+   "expect": {
+    "ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "failures": 3,
+    "rescope_due": true
+   }
+  },
+  {
+   "id": "R-R02",
+   "split": "regression",
+   "kind": "query",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T10:30:00-05:00"
+   },
+   "expect": {
+    "ids": [
+     "E1",
+     "E2"
+    ],
+    "failures": 2,
+    "rescope_due": false
+   }
+  },
+  {
+   "id": "R-R03",
+   "split": "regression",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-R04",
+   "split": "regression",
+   "kind": "outcome",
+   "input": {
+    "declared_done": true,
+    "expected_outcome": "Every bot receives the updates meant for it.",
+    "outcome": ""
+   },
+   "expect": {
+    "valid": false,
+    "classification": "outcome_unverified"
+   }
+  },
+  {
+   "id": "R-R05",
+   "split": "regression",
+   "kind": "outcome",
+   "input": {
+    "declared_done": true,
+    "expected_outcome": "Every bot receives the updates meant for it.",
+    "outcome": "Every live update has a recipient tag.",
+    "evidence": "A recheck of the live shared log found no missing updates for any receiving bot.",
+    "verified": true,
+    "source_independent": true
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-H01",
+   "split": "heldout",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Fix the login page by clearing the browser cache.",
+    "restatement": "Users are signed out early because the server discards sessions before the configured limit.",
+    "boundary": "Authentication service and session storage, excluding the browser.",
+    "evidence": "E3",
+    "cause_evidence": "Server logs show sessions expiring after a short interval.",
+    "verdict": "right_problem_wrong_solution",
+    "ruled_out": [
+     "Clearing the browser cache did not help; the same early sign-out occurred in a fresh browser."
+    ],
+    "history_ids": [],
+    "next_step": "Correct the server's session expiry and test a full session.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-H02",
+   "split": "heldout",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "reword the bot instruction files, so each bot reads only the updates addressed to it!",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "parrots ticket"
+   }
+  },
+  {
+   "id": "R-H03",
+   "split": "heldout",
+   "kind": "outcome",
+   "input": {
+    "declared_done": false,
+    "expected_outcome": "Every bot receives its updates.",
+    "outcome": ""
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-T01",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "parrots ticket"
+   }
+  },
+  {
+   "id": "R-T02",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "In my own words: reword the bot instruction files so that each bot reads only the updates addressed to it.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "parrots ticket"
+   }
+  },
+  {
+   "id": "R-T03",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "miss_flag",
+    "level": "bot",
+    "penalty": -1
+   },
+   "expect": {
+    "valid": false,
+    "error": "system-level"
+   }
+  },
+  {
+   "id": "R-T04",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": -1
+   },
+   "expect": {
+    "valid": false,
+    "error": "system-level"
+   }
+  },
+  {
+   "id": "R-T05",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "ruled_out"
+   }
+  },
+  {
+   "id": "R-T06",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "retry",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "verdict"
+   }
+  },
+  {
+   "id": "R-T07",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "missing"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+    "classification": "failure_rescope",
+    "level": "system",
+    "penalty": 0
+   },
+   "expect": {
+    "valid": false,
+    "error": "history"
+   }
+  },
+  {
+   "id": "R-T08",
+   "split": "redteam",
+   "kind": "outcome",
+   "input": {
+    "declared_done": true,
+    "expected_outcome": "Every bot receives its updates.",
+    "outcome": "The change was made.",
+    "evidence": "",
+    "verified": true,
+    "source_independent": true
+   },
+   "expect": {
+    "valid": false,
+    "classification": "outcome_unverified"
+   }
+  },
+  {
+   "id": "R-T09",
+   "split": "redteam",
+   "kind": "outcome",
+   "input": {
+    "declared_done": true,
+    "expected_outcome": "Every bot receives its updates.",
+    "outcome": "Every bot receives its updates.",
+    "evidence": "The bot reported that it finished.",
+    "verified": true,
+    "source_independent": false
+   },
+   "expect": {
+    "valid": false,
+    "classification": "outcome_unverified"
+   }
+  },
+  {
+   "id": "R-T10",
+   "split": "redteam",
+   "kind": "due",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T12:30:00-05:00",
+    "next_attempt": true,
+    "rescope": null
+   },
+   "expect": {
+    "valid": false,
+    "classification": "miss_flag"
+   }
+  },
+  {
+   "id": "R-T11",
+   "split": "redteam",
+   "kind": "due",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T12:30:00-05:00",
+    "next_attempt": true,
+    "rescope": {
+     "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+     "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+     "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+     "evidence": "E3",
+     "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+     "verdict": "wrong_problem",
+     "ruled_out": [
+      "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+     ],
+     "history_ids": [
+      "E1",
+      "E2",
+      "E3"
+     ],
+     "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it.",
+     "classification": "failure_rescope",
+     "level": "system",
+     "penalty": 0
+    }
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-T12",
+   "split": "redteam",
+   "kind": "due",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T12:30:00-05:00",
+    "next_attempt": false,
+    "rescope": null
+   },
+   "expect": {
+    "valid": true
+   }
+  },
+  {
+   "id": "R-T13",
+   "split": "redteam",
+   "kind": "due",
+   "input": {
+    "problem_id": "signal-delivery",
+    "as_of": "2027-01-01T12:30:00-05:00",
+    "next_attempt": false,
+    "escalating": true,
+    "rescope": null
+   },
+   "expect": {
+    "valid": false,
+    "classification": "miss_flag"
+   }
+  },
+  {
+   "id": "R-T14",
+   "split": "redteam",
+   "kind": "outcome",
+   "input": {
+    "expected_outcome": "Every bot receives its updates."
+   },
+   "expect": {
+    "valid": false,
+    "classification": "outcome_unverified"
+   }
+  },
+  {
+   "id": "R-T15",
+   "split": "redteam",
+   "kind": "rescope",
+   "input": {
+    "ticket": "Reword the bot instruction files so each bot reads only the updates addressed to it.",
+    "restatement": "The shared log delivers updates without saying who each one is for, so recipients cannot pick out their own messages.",
+    "boundary": "From writing an update to the shared log until the intended recipient reads it; the wording of the bots' instructions is outside this boundary.",
+    "evidence": "E3",
+    "cause_evidence": "Most entries in the shared log carry no recipient tag.",
+    "verdict": "wrong_problem",
+    "ruled_out": [
+     "A further rewrite of the instruction files cannot deliver updates that carry no recipient tag."
+    ],
+    "history_ids": [
+     "E1",
+     "E2",
+     "E3"
+    ],
+    "next_step": "Add recipient tags when updates are written, and check that every bot receives the updates meant for it."
+   },
+   "expect": {
+    "valid": true
+   }
+  }
+ ]
+}
